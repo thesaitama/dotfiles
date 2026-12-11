@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; .emacs.el --- thesaitama Emacs configuration
 
 ;;  _   _                     _ _
@@ -9,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2023-02-12 23:29:32
+;; Last Update: 2026-12-12 08:26:25
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -45,10 +46,11 @@
 ;; ------------------------------------------------------------------------
 ;; switch configure by emacs version
 
-(if (>= emacs-major-version 25)
-    (load-if-exist "~/dotfiles/elisp/init-fullmacs.el")
-  (load-if-exist "~/dotfiles/elisp/init-minimacs.el")
-  )
+(cond
+ ((>= emacs-major-version 25) (load-if-exist "~/dotfiles/elisp/init-fullmacs.el"))
+ ((>= emacs-major-version 30) (load-if-exist "~/dotfiles/elisp/init-fullmacs.el"))
+ (t (load-if-exist "~/dotfiles/elisp/init-minimacs.el"))
+ )
 
 ;; ------------------------------------------------------------------------
 ;; custom-set-faces
@@ -76,8 +78,8 @@
  '(diff-refine-added ((t (:foreground "white" :background "LimeGreen"))))
  '(diff-refine-removed ((t (:foreground "white" :background "red"))))
  '(diff-removed ((((type tty)) (:foreground "red"))))
- '(dired-header ((t (:background "DarkCyan" :foreground "white"))))
  '(dired-flagged ((t (:foreground "IndianRed"))))
+ '(dired-header ((t (:background "DarkCyan" :foreground "white"))))
  '(dired-subtree-depth-1-face ((t (:background "Gray19"))))
  '(dired-subtree-depth-2-face ((t (:background "Gray20"))))
  '(dired-subtree-depth-3-face ((t (:background "Gray21"))))
@@ -100,14 +102,6 @@
  '(ediff-odd-diff-Ancestor ((t (:foreground "white" :background "Gray25"))))
  '(ediff-odd-diff-B ((t (:foreground "white" :background "Gray35"))))
  '(ediff-odd-diff-C ((t (:foreground "white" :background "Gray40"))))
- '(sh-quoted-exec ((t (:foreground "HotPink"))))
- '(smerge-upper ((t (:background "Gray20"))))
- '(smerge-lower ((t (:background "Gray25"))))
- '(smerge-base((t (:background "Gray15"))))
- '(smerge-refined-added ((t (:foreground "white" :background "DarkCyan"))))
- '(smerge-refined-removed ((t (:foreground "white" :background "red"))))
- '(smerge-refined-changed ((t (:background "Gray30"))))
- '(smerge-markers ((t (:background "Gray40"))))
  '(ein:cell-input-area ((t (:background "Gray22"))))
  '(ein:cell-output-area ((t (:background "Gray10"))))
  '(elscreen-tab-background-face ((t (:background "Gray10" :foreground "Gray90"))))
@@ -225,10 +219,18 @@
  '(rst-level-4 ((t (:inherit outline-4))))
  '(rst-level-5 ((t (:inherit outline-5))))
  '(rst-level-6 ((t (:inherit outline-6))))
+ '(sh-quoted-exec ((t (:foreground "HotPink"))))
  '(show-paren-match ((t (:background "DodgerBlue" :foreground "white"))))
  '(show-paren-match-expression ((t (:background "Gray25"))))
  '(show-paren-match-face ((t (:background "black" :foreground "white"))))
  '(show-paren-mismatch ((t (:background "red"))))
+ '(smerge-base ((t (:background "Gray15"))))
+ '(smerge-lower ((t (:background "Gray25"))))
+ '(smerge-markers ((t (:background "Gray40"))))
+ '(smerge-refined-added ((t (:foreground "white" :background "DarkCyan"))))
+ '(smerge-refined-changed ((t (:background "Gray30"))))
+ '(smerge-refined-removed ((t (:foreground "white" :background "red"))))
+ '(smerge-upper ((t (:background "Gray20"))))
  '(sml/col-number ((t (:foreground "Gray75"))))
  '(sml/folder ((t (:foreground "White"))))
  '(sml/git ((t (:foreground "LightBlue"))))
@@ -278,7 +280,27 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(edit-indirect smooth-scrolling apache-mode nginx-mode add-node-modules-path markdown-toc request json-navigator tuareg vi-tilde-fringe gitignore-mode wanderlust flyspell-popup xterm-color uimage esup peep-dired recentf-ext helm-google google-this dumb-jump textile-mode osx-clipboard pippel powershell flycheck-plantuml ssh plantuml-mode smooth-scroll tide helm-dash vimrc-mode helm-flyspell howdoi google-translate xah-lookup osx-trash japanese-holidays dired-subtree dired-narrow w3m smart-mode-line which-key scratch-pop shell-pop multi-term popwin elscreen emamux magit-find-file magit helm-projectile projectile yagist qiita helm-c-yasnippet yasnippet-snippets restclient-helm restclient helm-bm bm helm-descbinds helm-gtags helm-ag helm-smex imenu-list imenu-anywhere imenus flycheck-popup-tip flycheck elpy jedi python-mode typescript-mode json-mode js2-refactor php-eldoc web-mode rainbow-delimiters rainbow-mode comment-tags undo-tree foreign-regexp highlight-symbol expand-region anzu ac-helm ac-php ac-js2 ac-html quickrun editorconfig sequential-command fuzzy avy pos-tip auto-complete package-utils exec-path-from-shell 0xc)))
+   '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
+         apache-mode auto-complete avy bm comment-tags consult
+         dired-narrow dired-subtree dumb-jump edit-indirect
+         editorconfig elpy elscreen emamux embark embark-consult esup
+         exec-path-from-shell expand-region flycheck flycheck-plantuml
+         flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
+         gitignore-mode google-this google-translate helm-ag helm-bm
+         helm-c-yasnippet helm-dash helm-descbinds helm-flyspell
+         helm-google helm-gtags helm-projectile helm-smex
+         highlight-symbol howdoi imenu-anywhere imenu-list imenus
+         japanese-holidays jedi js2-refactor json-mode json-navigator
+         magit magit-find-file markdown-toc multi-term nginx-mode
+         osx-clipboard osx-trash package-utils peep-dired php-eldoc
+         pippel plantuml-mode popwin pos-tip powershell projectile
+         python-mode qiita quickrun rainbow-delimiters rainbow-mode
+         recentf-ext request restclient restclient-helm scratch-pop
+         sequential-command shell-pop smart-mode-line smooth-scroll
+         smooth-scrolling ssh textile-mode tide tuareg typescript-mode
+         uimage undo-tree vertico vi-tilde-fringe vimrc-mode w3m
+         wanderlust web-mode which-key xah-lookup xterm-color yagist
+         yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

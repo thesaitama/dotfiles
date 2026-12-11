@@ -6,6 +6,10 @@
 
 ;;; Code:
 
+
+(when (require 'warnings nil t)
+  (add-to-list 'warning-suppress-log-types '(files missing-lexbind-cookie)))
+
 ;; ------------------------------------------------------------------------
 ;; ucs normalize
 

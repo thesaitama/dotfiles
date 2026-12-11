@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; cnf-basics.el --- thesaitama Emacs configuration
 
 ;;; Commentary:
@@ -48,48 +49,6 @@
   (when (one-window-p)
     (split-window-vertically))
   (other-window 1))
-
-;; ------------------------------------------------------------------------
-;; window-resizer
-
-;; http://d.hatena.ne.jp/mooz/20100119/p1
-
-;; (defun my-window-resizer ()
-;;   "Control window size and position."
-;;   (interactive)
-;;   (let ((window-obj (selected-window))
-;;         (current-width (window-width))
-;;         (current-height (window-height))
-;;         (dx (if (= (nth 0 (window-edges)) 0) 1
-;;               -1))
-;;         (dy (if (= (nth 1 (window-edges)) 0) 1
-;;               -1))
-;;         action c)
-;;     (catch 'end-flag
-;;       (while t
-;;         (setq action
-;;               (read-key-sequence-vector (format "size[%dx%d]"
-;;                                                 (window-width)
-;;                                                 (window-height))))
-;;         (setq c (aref action 0))
-;;         (cond ((= c ?l)
-;;                (enlarge-window-horizontally dx))
-;;               ((= c ?h)
-;;                (shrink-window-horizontally dx))
-;;               ((= c ?j)
-;;                (enlarge-window dy))
-;;               ((= c ?k)
-;;                (shrink-window dy))
-;;               ;; otherwise
-;;               (t
-;;                (let ((last-command-char (aref action 0))
-;;                      (command (key-binding action)))
-;;                  (when command
-;;                    (call-interactively command)))
-;;                (message "Quit")
-;;                (throw 'end-flag t)))))))
-
-;; (global-set-key (kbd "C-x ^") 'my-window-resizer)
 
 ;; ------------------------------------------------------------------------
 ;; describe-face-at-point
@@ -184,31 +143,6 @@
         my-disable-trailing-modes)
   )
 
-;; replaced by whitespace-mode
-;; (defface my-whitesapce-face-1 '((t :background "Gray40"))
-;;   "Face for Double width space" :group 'my-face)
-;; (defface my-whitesapce-face-2 '((t :background "Gray23"))
-;;   "Face for Tab char" :group 'my-face)
-;; (defface my-whitesapce-face-3 '((t :background "Gray80"))
-;;   "Face for redundant spaces" :group 'my-face)
-;; (defvar my-whitesapce-1 'my-whitesapce-face-1)
-;; (defvar my-whitesapce-2 'my-whitesapce-face-2)
-;; (defvar my-whitesapce-3 'my-whitesapce-face-3)
-;; (defadvice font-lock-mode (before my-font-lock-mode ())
-;;   "White space patch for font lock mode."
-;;   (font-lock-add-keywords
-;;    major-mode '(
-;;                 ("　" 0 my-whitesapce-1 append)
-;;                 ("\t" 0 my-whitesapce-2 append)
-;;                 ("[ 　\t]+$" 0 my-whitesapce-3 append)
-;;                 )))
-;; (ad-enable-advice 'font-lock-mode 'before 'my-font-lock-mode)
-;; (ad-activate 'font-lock-mode)
-;; (add-hook 'find-file-hooks '(lambda ()
-;;                               (if font-lock-mode
-;;                                   nil
-;;                                 (font-lock-mode t))))
-
 ;; ------------------------------------------------------------------------
 ;; EOF
 
@@ -225,38 +159,6 @@
 ;;                      (when after
 ;;                        (move-overlay overlay (point-max) (point-max))))))))
 ;; (add-hook 'find-file-hooks 'set-buffer-end-mark)
-
-;; ------------------------------------------------------------------------
-;; my-make-scratch
-
-;; ;; http://www.jaist.ac.jp/~n-yoshi/tips/elisp_tips.html#scratch
-
-;; (defun my-make-scratch (&optional arg)
-;;   (interactive)
-;;   (progn
-;;     ;; create "*scratch*" buffer
-;;     (set-buffer (get-buffer-create "*scratch*"))
-;;     (funcall initial-major-mode)
-;;     (erase-buffer)
-;;     (when (and initial-scratch-message (not inhibit-startup-message))
-;;       (insert initial-scratch-message))
-;;     (or arg (progn (setq arg 0)
-;;                    (switch-to-buffer "*scratch*")))
-;;     (cond ((= arg 0) (message "*scratch* is cleared up."))
-;;           ((= arg 1) (message "another *scratch* is created")))))
-
-;; (add-hook 'kill-buffer-query-functions
-;;           ;; when kill *scratch* kill-buffer, just content delete
-;;           (lambda ()
-;;             (if (string= "*scratch*" (buffer-name))
-;;                 (progn (my-make-scratch 0) nil)
-;;               t)))
-
-;; (add-hook 'after-save-hook
-;;           ;; if user create *scratch* buffer and create new one
-;;           (lambda ()
-;;             (unless (member (get-buffer "*scratch*") (buffer-list))
-;;               (my-make-scratch 1))))
 
 ;; ------------------------------------------------------------------------
 ;; UI / UX
@@ -346,7 +248,7 @@
 (temp-buffer-resize-mode 1)
 
 ;; highlight editing line
-(global-hl-line-mode t)
+;; (global-hl-line-mode t)                 ;
 
 ;; redo and undo window structure
 (winner-mode)
@@ -356,15 +258,15 @@
 
 ;; http://emacs.rubikitch.com/global-hl-line-mode-timer/
 
-(defvar global-hl-line-timer-exclude-modes '(todotxt-mode))
-(defun global-hl-line-timer-function ()
-  "Delay `hl-line-mode'."
-  (unless (memq major-mode global-hl-line-timer-exclude-modes)
-    (global-hl-line-unhighlight-all)
-    (let ((global-hl-line-mode t))
-      (global-hl-line-highlight))))
-(defvar global-hl-line-timer
-  (run-with-idle-timer 0.03 t 'global-hl-line-timer-function))
+;; (defvar global-hl-line-timer-exclude-modes '(todotxt-mode))
+;; (defun global-hl-line-timer-function ()
+;;   "Delay `hl-line-mode'."
+;;   (unless (memq major-mode global-hl-line-timer-exclude-modes)
+;;     (global-hl-line-unhighlight-all)
+;;     (let ((global-hl-line-mode t))
+;;       (global-hl-line-highlight))))
+;; (defvar global-hl-line-timer
+;;   (run-with-idle-timer 0.03 t 'global-hl-line-timer-function))
 
 ;; ------------------------------------------------------------------------
 ;; isearch

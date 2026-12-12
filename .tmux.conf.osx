@@ -41,7 +41,8 @@ if-shell -b '[ "$(echo "$TMUX_VERSION >= 3.2" | bc)" = 1 ]' \
 # ------------------------------------------------------------------------
 # status
 
-set -g status-right " #(tmux-status-git)#(tmux-status-load)#(tmux-status-mac)#(tmux-status-date)"
+set -g status-right " #(tmux-status-git)#(tmux-status-load) #(tmux-status-date)"
+# #(tmux-status-mac)
 
 # ------------------------------------------------------------------------
 # OSX App

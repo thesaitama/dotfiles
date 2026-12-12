@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-12 10:47:52
+;; Last Update: 2026-12-13 08:21:45
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -64,11 +64,11 @@
  '(bm-face ((t (:background "SpringGreen4"))))
  '(bm-fringe-face ((t (:background "SpringGreen4"))))
  '(company-preview-common ((t (:background nil :foreground "LightGray" :underline t))))
+ '(company-scrollbar-bg ((t (:background "Gray40"))))
+ '(company-scrollbar-fg ((t (:background "orange"))))
  '(company-tooltip ((t (:foreground "black" :background "LightGray"))))
  '(company-tooltip-common ((t (:foreground "black" :background "LightGray"))))
  '(company-tooltip-common-selection ((t (:foreground "white" :background "SteelBlue"))))
- '(company-tooltip-scrollbar-thumb ((t (:background "orange"))))
- '(company-tooltip-scrollbar-track ((t (:background "Gray40"))))
  '(company-tooltip-selection ((t (:foreground "black" :background "SteelBlue"))))
  '(custom-face-tag ((t (:foreground "SkyBlue"))))
  '(custom-group-tag ((t (:foreground "orange"))))
@@ -281,27 +281,25 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
-         apache-mode auto-complete avy bm comment-tags
-         company-statistics consult dired-narrow dired-subtree
-         doom-modeline dumb-jump edit-indirect editorconfig elpy
-         elscreen emamux embark embark-consult esup
-         exec-path-from-shell expand-region flycheck flycheck-plantuml
-         flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
-         gitignore-mode google-this google-translate helm-ag helm-bm
-         helm-c-yasnippet helm-dash helm-descbinds helm-flyspell
-         helm-google helm-gtags helm-projectile helm-smex
-         highlight-symbol howdoi imenu-anywhere imenu-list imenus
-         japanese-holidays jedi js2-refactor json-mode json-navigator
-         magit magit-find-file markdown-toc multi-term nginx-mode
-         osx-clipboard osx-trash package-utils peep-dired php-eldoc
-         pippel plantuml-mode poly-markdown popwin pos-tip powershell
-         projectile python-mode qiita quickrun rainbow-delimiters
-         rainbow-mode recentf-ext request restclient restclient-helm
-         scratch-pop sequential-command shell-pop smart-mode-line
-         smooth-scroll smooth-scrolling ssh textile-mode tide tuareg
-         typescript-mode uimage undo-tree vertico vi-tilde-fringe
-         vimrc-mode w3m wanderlust web-mode which-key xah-lookup
-         xterm-color yagist yasnippet-snippets)))
+         apache-mode auto-complete avy bm comment-tags consult
+         dired-narrow dired-subtree dumb-jump edit-indirect
+         editorconfig elpy elscreen emamux esup exec-path-from-shell
+         expand-region flycheck flycheck-plantuml flycheck-popup-tip
+         flyspell-popup foreign-regexp fuzzy gitignore-mode
+         google-this google-translate helm-ag helm-bm helm-c-yasnippet
+         helm-dash helm-descbinds helm-flyspell helm-google helm-gtags
+         helm-projectile helm-smex highlight-symbol howdoi
+         imenu-anywhere imenu-list imenus japanese-holidays jedi
+         js2-refactor json-mode json-navigator magit magit-find-file
+         markdown-toc multi-term nginx-mode osx-clipboard osx-trash
+         package-utils peep-dired php-eldoc pippel plantuml-mode
+         popwin pos-tip powershell projectile python-mode qiita
+         quickrun rainbow-delimiters rainbow-mode recentf-ext request
+         restclient restclient-helm scratch-pop sequential-command
+         shell-pop smart-mode-line smooth-scroll smooth-scrolling ssh
+         textile-mode tide tuareg typescript-mode uimage undo-tree
+         vertico vi-tilde-fringe vimrc-mode w3m wanderlust web-mode
+         which-key xah-lookup xterm-color yagist yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

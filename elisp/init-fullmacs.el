@@ -63,11 +63,37 @@
   :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
 
 (with-eval-after-load 'vertico
+  (define-key vertico-map "DEL" #'vertico-directory-delete-char)
+  (keymap-set vertico-map "C-l" #'vertico-directory-up)
+  (keymap-set vertico-map "M-q" #'vertico-quick-insert)
+  (keymap-set vertico-map "C-q" #'vertico-quick-exit)
+  (keymap-set vertico-map "M-?" #'minibuffer-completion-help)
+  (keymap-set vertico-map "M-RET" #'minibuffer-force-complete-and-exit)
+  (keymap-set vertico-map "M-TAB" #'minibuffer-complete)
+
+  (setq read-extended-command-predicate #'command-completion-default-include-p)
+
   (set-face-attribute 'vertico-current nil :foreground "#ffffff" :background "#294f6e" :weight 'bold)
   (set-face-attribute 'vertico-group-title nil :foreground "#888888" :slant 'italic)
   (set-face-attribute 'completions-first-difference nil :foreground "#ffb86c" :weight 'bold)
   (set-face-attribute 'completions-common-part nil :foreground "#50fa7b")
   )
+
+;; Emacs minibuffer configurations.
+(use-package emacs
+  :custom
+  ;; Enable context menu. `vertico-multiform-mode' adds a menu in the minibuffer
+  ;; to switch display modes.
+  (context-menu-mode t)
+  ;; Support opening new minibuffers from inside existing minibuffers.
+  (enable-recursive-minibuffers t)
+  ;; Hide commands in M-x which do not work in the current mode.  Vertico
+  ;; commands are hidden in normal buffers. This setting is useful beyond
+  ;; Vertico.
+  (read-extended-command-predicate #'command-completion-default-include-p)
+  ;; Do not allow the cursor in the minibuffer prompt
+  (minibuffer-prompt-properties
+   '(read-only t cursor-intangible t face minibuffer-prompt)))
 
 ;; ------------------------------------------------------------------------
 ;; consult
@@ -83,7 +109,9 @@
          ("M-g o" . consult-outline)
          ("M-s l" . consult-line)
          ("M-s r" . consult-ripgrep)
-         ("M-s f" . consult-find))
+         ("M-s f" . consult-find)
+         ("M-s L" . consult-line-multi)
+         )
   :init
   (setq register-preview-delay 0.5
         register-preview-function #'consult-register-format)
@@ -169,13 +197,40 @@
   :hook
   (embark-collect-mode . consult-preview-at-point-mode))
 
+
+;; ------------------------------------------------------------------------
+;; smart-mode-line
+
+(use-package smart-mode-line
+  :ensure t
+  :init
+  (setq sml/no-confirm-load-theme t)
+  (setq sml/theme 'respectful) ;; 'dark, 'light, 'respectful
+  :config
+  (sml/setup)
+  )
+
+(with-eval-after-load 'smart-mode-line
+  (add-hook 'after-save-hook
+            (lambda ()
+              (let ((orig-fg (face-background 'mode-line)))
+                (set-face-background 'mode-line "respectful green")
+                (run-with-idle-timer 0.1 nil
+                                     (lambda (fg) (set-face-background 'mode-line fg))
+                                     orig-fg))))
+  )
+
+(use-package diminish
+  :ensure t)
+
 ;; ------------------------------------------------------------------------
 ;; undo-tree
 
 (use-package magit
   :ensure t
   :bind (("C-x g" . magit-status)
-         ("C-x M-g" . magit-dispatch)))
+         ("C-x M-g" . magit-dispatch))
+  )
 
 ;; ------------------------------------------------------------------------
 ;; undo-tree
@@ -188,6 +243,16 @@
   (undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo-tree/")))
   ;; (undo-tree-visualizer-timestamps t)
   (undo-tree-visualizer-diff t)
+  :diminish
+  )
+
+(with-eval-after-load 'undo-tree
+  (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
+  (set-face-attribute 'undo-tree-visualizer-current-face nil :foreground "orange" :weight 'bold)
+  (set-face-attribute 'undo-tree-visualizer-active-branch-face nil :foreground "dodger blue" :weight 'bold)
+  (set-face-attribute 'undo-tree-visualizer-default-face nil :foreground "dim gray")
+  (set-face-attribute 'undo-tree-visualizer-unmodified-face nil :foreground "spring green")
+  (set-face-attribute 'undo-tree-visualizer-register-face nil :foreground "gold")
   )
 
 ;; ------------------------------------------------------------------------
@@ -215,7 +280,9 @@
   (setq company-idle-delay 0)
   (setq company-minimum-prefix-length 2)
   (setq company-selection-wrap-around t)
-  (setq company-transformers '(company-sort-by-occurrence company-sort-by-backend-importance)))
+  (setq company-transformers '(company-sort-by-occurrence company-sort-by-backend-importance))
+  :diminish
+  )
 
 (use-package company-statistics
   :ensure t
@@ -237,7 +304,10 @@
   :mode ("\\.md\\'" . markdown-mode)
   :init (setq markdown-command "multimarkdown")
   :bind (:map markdown-mode-map
-         ("C-c C-e" . markdown-do)))
+              ("C-c C-e" . markdown-do)))
+
+
+;; python -m pip install 'python-lsp-server[all]'
 
 ;; ------------------------------------------------------------------------
 ;; web-mode

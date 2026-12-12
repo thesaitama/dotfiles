@@ -45,20 +45,28 @@
   (vertico-mode 1)
   :custom
   (vertico-cycle t)
-  (vertico-count 7))
+  (vertico-count 7)
+
+  (setq enable-recursive-minibuffers t)
+  (define-key vertico-map "DEL" #'vertico-directory-delete-char)
+  (keymap-set vertico-map "C-l" #'vertico-directory-up)
+
+  )
+
+(use-package vertico-directory
+  :after vertico
+  :ensure nil
+  :bind (:map vertico-map
+              ("RET" . vertico-directory-enter)
+              ("DEL" . vertico-directory-delete-char)
+              ("M-DEL" . vertico-directory-delete-word))
+  :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
 
 (with-eval-after-load 'vertico
-  (set-face-attribute 'vertico-current nil
-                      :foreground "#ffffff" :background "#294f6e"
-                      :weight 'bold)
-  (set-face-attribute 'vertico-group-title nil
-                      :foreground "#888888"
-                      :slant 'italic)
-  (set-face-attribute 'completions-first-difference nil
-                    :foreground "#ffb86c"
-                    :weight 'bold)
-  (set-face-attribute 'completions-common-part nil
-                    :foreground "#50fa7b")
+  (set-face-attribute 'vertico-current nil :foreground "#ffffff" :background "#294f6e" :weight 'bold)
+  (set-face-attribute 'vertico-group-title nil :foreground "#888888" :slant 'italic)
+  (set-face-attribute 'completions-first-difference nil :foreground "#ffb86c" :weight 'bold)
+  (set-face-attribute 'completions-common-part nil :foreground "#50fa7b")
   )
 
 ;; ------------------------------------------------------------------------
@@ -98,6 +106,13 @@
                                orderless-regexp
                                orderless-initialism)))
 
+(with-eval-after-load 'orderless
+  (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
+  (set-face-attribute 'orderless-match-face-1 nil :foreground "#005fd7" :weight 'bold)
+  (set-face-attribute 'orderless-match-face-2 nil :foreground "#007f3a" :weight 'bold)
+  (set-face-attribute 'orderless-match-face-3 nil :foreground "#d700d7" :weight 'bold)
+  )
+
 ;; ------------------------------------------------------------------------
 ;; marginalia
 
@@ -109,6 +124,27 @@
   (marginalia-mode 1)
   :custom
   (marginalia-align 'right))
+
+;; ------------------------------------------------------------------------
+;; recentf
+
+(use-package recentf
+  :config
+  (setq recentf-max-saved-items 15)
+  (setq recentf-exclude '(".recentf" "^/ssh:"))
+  (setq recentf-auto-cleanup 'never)
+
+  (setq recentf-auto-save-timer
+        (run-with-idle-timer 30 t 'recentf-save-list))
+  (recentf-mode 1)
+  (defun recentf-save-list-inhibit-message:around (orig-func &rest args)
+    (setq inhibit-message t)
+    (apply orig-func args)
+    (setq inhibit-message nil)
+    'around)
+  (advice-add 'recentf-cleanup   :around 'recentf-save-list-inhibit-message:around)
+  (advice-add 'recentf-save-list :around 'recentf-save-list-inhibit-message:around)
+  )
 
 ;; ------------------------------------------------------------------------
 ;; embark
@@ -153,6 +189,70 @@
   ;; (undo-tree-visualizer-timestamps t)
   (undo-tree-visualizer-diff t)
   )
+
+;; ------------------------------------------------------------------------
+;; company
+
+(use-package company
+  :ensure t
+  :after company-statistics
+  :bind (("M-<tab>" . company-complete)
+         :map company-active-map
+         ("M-n" . nil)
+         ("M-p" . nil)
+         ("C-n" . company-select-next)
+         ("C-p" . company-select-previous)
+         ("C-s" . company-filter-candidates)
+         :map company-search-map
+         ("C-n" . company-select-next)
+         ("C-p" . company-select-previous))
+  :init
+  (global-company-mode)
+  :config
+  (define-key emacs-lisp-mode-map (kbd "C-M-i") nil)
+  (global-set-key (kbd "C-M-i") 'company-complete)
+  (setq completion-ignore-case t)
+  (setq company-idle-delay 0)
+  (setq company-minimum-prefix-length 2)
+  (setq company-selection-wrap-around t)
+  (setq company-transformers '(company-sort-by-occurrence company-sort-by-backend-importance)))
+
+(use-package company-statistics
+  :ensure t
+  :init
+  (company-statistics-mode))
+
+;; ------------------------------------------------------------------------
+;; use-package
+
+(use-package flycheck
+  :ensure t
+  :hook (after-init . global-flycheck-mode))
+
+;; ------------------------------------------------------------------------
+;; markdown-mode
+
+(use-package markdown-mode
+  :ensure t
+  :mode ("\\.md\\'" . markdown-mode)
+  :init (setq markdown-command "multimarkdown")
+  :bind (:map markdown-mode-map
+         ("C-c C-e" . markdown-do)))
+
+;; ------------------------------------------------------------------------
+;; web-mode
+
+(use-package web-mode
+  :ensure t
+  :mode
+  (("\\.phtml\\'" . web-mode)
+   ("\\.php\\'" . web-mode)
+   ("\\.tpl\\'" . web-mode)
+   ("\\.[agj]sp\\'" . web-mode)
+   ("\\.as[cp]x\\'" . web-mode)
+   ("\\.erb\\'" . web-mode)
+   ("\\.mustache\\'" . web-mode)
+   ("\\.djhtml\\'" . web-mode)))
 
 ;; ------------------------------------------------------------------------
 ;; popwin

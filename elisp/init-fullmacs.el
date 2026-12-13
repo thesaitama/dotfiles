@@ -45,7 +45,7 @@
   (vertico-mode 1)
   :custom
   (vertico-cycle t)
-  (vertico-count 7)
+  (vertico-count 10)
 
   (setq enable-recursive-minibuffers t)
   (define-key vertico-map "DEL" #'vertico-directory-delete-char)
@@ -115,11 +115,17 @@
   :init
   (setq register-preview-delay 0.5
         register-preview-function #'consult-register-format)
+  :custom
+  (autoload 'projectile-project-root "projectile")
   :config
   (advice-add #'register-preview :override #'consult-register-window)
   ;; disable live preview
   ;; (setq consult-preview-key nil)
   ;; (setq consult-preview-key "M-.")
+  )
+
+(with-eval-after-load 'consult
+  (set-face-attribute 'consult-highlight-match nil :foreground "black" :background "yellow" :weight 'bold)
   )
 
 ;; ------------------------------------------------------------------------
@@ -149,7 +155,7 @@
   :bind (:map minibuffer-local-map
               ("M-A" . marginalia-cycle))
   :init
-  (marginalia-mode 1)
+  (marginalia-mode)
   :custom
   (marginalia-align 'right))
 
@@ -197,7 +203,6 @@
   :hook
   (embark-collect-mode . consult-preview-at-point-mode))
 
-
 ;; ------------------------------------------------------------------------
 ;; smart-mode-line
 
@@ -222,15 +227,6 @@
 
 (use-package diminish
   :ensure t)
-
-;; ------------------------------------------------------------------------
-;; undo-tree
-
-(use-package magit
-  :ensure t
-  :bind (("C-x g" . magit-status)
-         ("C-x M-g" . magit-dispatch))
-  )
 
 ;; ------------------------------------------------------------------------
 ;; undo-tree
@@ -280,6 +276,7 @@
   (setq company-idle-delay 0)
   (setq company-minimum-prefix-length 2)
   (setq company-selection-wrap-around t)
+  (setq company-tooltip-align-annotations t)
   (setq company-transformers '(company-sort-by-occurrence company-sort-by-backend-importance))
   :diminish
   )
@@ -289,12 +286,56 @@
   :init
   (company-statistics-mode))
 
+(use-package company-quickhelp
+  :ensure t
+  :after company
+  :config
+  (company-quickhelp-mode 1))
+
 ;; ------------------------------------------------------------------------
-;; use-package
+;; magit
+
+(use-package magit
+  :ensure t
+  :bind (("C-x g" . magit-status)
+         ("C-x M-g" . magit-dispatch))
+  )
+
+;; ------------------------------------------------------------------------
+;; git-gutter
+
+(use-package git-gutter
+  :hook (prog-mode . git-gutter-mode)
+  :config
+  (setq git-gutter:update-interval 0.02))
+
+;; (use-package git-gutter-fringe
+;;   :ensure t)
+
+;; ------------------------------------------------------------------------
+;; projectile
+
+(use-package projectile
+  :ensure t
+  :init
+  (projectile-mode +1)
+  :bind (:map projectile-mode-map
+              ("s-p" . projectile-command-map)
+              ("C-c p" . projectile-command-map))
+)
+
+;; ------------------------------------------------------------------------
+;; flycheck
 
 (use-package flycheck
   :ensure t
   :hook (after-init . global-flycheck-mode))
+
+;; ------------------------------------------------------------------------
+;; rainbow-mode
+
+(use-package rainbow-mode
+  :hook (emacs-lisp-mode text-mode lisp-mode web-mode))
 
 ;; ------------------------------------------------------------------------
 ;; markdown-mode
@@ -359,6 +400,20 @@
   (push '("*HTTP Response*" :height 15) popwin:special-display-config)
   (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
   )
+
+;; ------------------------------------------------------------------------
+;; os switch
+
+(cond ((equal system-type 'gnu/linux)
+       (load-if-exist "~/dotfiles/elisp/cnf-linux.el")
+       )
+      ((equal system-type 'windows-nt)
+       (load-if-exist "~/dotfiles/elisp/cnf-windows-nt.el")
+       )
+      ((equal system-type 'darwin)
+       (load-if-exist "~/dotfiles/elisp/cnf-osx.el")
+       )
+      )
 
 (provide 'init-fullmacs.el)
 ;;; init-fullmacs.el ends here

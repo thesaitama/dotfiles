@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; cnf-osx.el --- thesaitama Emacs configuration
 
 ;;; Commentary:
@@ -5,7 +6,6 @@
 ;; This file is part of thesaitama Emacs configuration (for macOS)
 
 ;;; Code:
-
 
 (when (require 'warnings nil t)
   (add-to-list 'warning-suppress-log-types '(files missing-lexbind-cookie)))
@@ -198,58 +198,58 @@
 ;; ------------------------------------------------------------------------
 ;; elpy (python-mode) for macOS
 
-(defun use-builtin-python2 ()
-  "Use builtin python2 for `elpy-mode`."
-  (interactive)
-  (setq python-shell-interpreter "/usr/bin/python")
-  (setq python-check-command
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/pyflakes")
-  (setq elpy-rpc-python-command "/usr/bin/python")
-  (setq elpy-rpc-pythonpath
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages")
-  (setq flycheck-python-flake8-executable
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/flake8")
-  )
+;; (defun use-builtin-python2 ()
+;;   "Use builtin python2 for `elpy-mode`."
+;;   (interactive)
+;;   (setq python-shell-interpreter "/usr/bin/python")
+;;   (setq python-check-command
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/pyflakes")
+;;   (setq elpy-rpc-python-command "/usr/bin/python")
+;;   (setq elpy-rpc-pythonpath
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages")
+;;   (setq flycheck-python-flake8-executable
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/flake8")
+;;   )
 
-(defun use-system-python2 ()
-  "Use system python2 for `elpy-mode`."
-  (interactive)
-  (setq python-shell-interpreter "ipython2")
-  (setq python-check-command
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/pyflakes")
-  (setq elpy-rpc-python-command "python2")
-  (setq elpy-rpc-pythonpath
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages")
-  (setq flycheck-python-flake8-executable
-        "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/flake8")
-  )
+;; (defun use-system-python2 ()
+;;   "Use system python2 for `elpy-mode`."
+;;   (interactive)
+;;   (setq python-shell-interpreter "ipython2")
+;;   (setq python-check-command
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/pyflakes")
+;;   (setq elpy-rpc-python-command "python2")
+;;   (setq elpy-rpc-pythonpath
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages")
+;;   (setq flycheck-python-flake8-executable
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/2.7/bin/flake8")
+;;   )
 
-(defun use-system-python3 ()
-  "Use system python3 for `elpy-mode`."
-  (interactive)
-  (setq python-shell-interpreter "ipython3")
-  (setq python-check-command
-        "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/bin/pyflakes")
-  (setq elpy-rpc-python-command "python3")
-  (setq elpy-rpc-pythonpath
-        "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages")
-  (setq flycheck-python-flake8-executable
-        "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/bin/flake8")
-  )
+;; (defun use-system-python3 ()
+;;   "Use system python3 for `elpy-mode`."
+;;   (interactive)
+;;   (setq python-shell-interpreter "ipython3")
+;;   (setq python-check-command
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/bin/pyflakes")
+;;   (setq elpy-rpc-python-command "python3")
+;;   (setq elpy-rpc-pythonpath
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages")
+;;   (setq flycheck-python-flake8-executable
+;;         "/opt/local/Library/Frameworks/Python.framework/Versions/3.6/bin/flake8")
+;;   )
 
-;; set start python3
-(use-system-python3)
+;; ;; set start python3
+;; (use-system-python3)
 
 ;; ------------------------------------------------------------------------
 ;; Java
 
-(setenv "JDK_HOME" "/Library/Java/JavaVirtualMachines/jdk1.8.0_45.jdk/Contents/Home")
-(setenv "JAVA_HOME" "/Library/Java/JavaVirtualMachines/jdk1.8.0_45.jdk/Contents/Home")
+;; (setenv "JDK_HOME" "/Library/Java/JavaVirtualMachines/jdk1.8.0_45.jdk/Contents/Home")
+;; (setenv "JAVA_HOME" "/Library/Java/JavaVirtualMachines/jdk1.8.0_45.jdk/Contents/Home")
 
 ;; ------------------------------------------------------------------------
 ;; plantuml-mode
 
-(set-variable 'plantuml-jar-path "/opt/local/share/java/plantuml.jar")  ;; depends on OS
+;; (set-variable 'plantuml-jar-path "/opt/local/share/java/plantuml.jar") ;; depends on OS
 
 ;; ------------------------------------------------------------------------
 

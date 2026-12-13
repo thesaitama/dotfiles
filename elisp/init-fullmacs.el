@@ -307,7 +307,9 @@
 (use-package git-gutter
   :hook (prog-mode . git-gutter-mode)
   :config
-  (setq git-gutter:update-interval 0.02))
+  (setq git-gutter:update-interval 0.02)
+  :diminish
+  )
 
 ;; (use-package git-gutter-fringe
 ;;   :ensure t)
@@ -321,7 +323,9 @@
   (projectile-mode +1)
   :bind (:map projectile-mode-map
               ("s-p" . projectile-command-map)
-              ("C-c p" . projectile-command-map))
+              ("C-c p" . projectile-command-map)
+              )
+  :diminish
 )
 
 ;; ------------------------------------------------------------------------
@@ -329,13 +333,17 @@
 
 (use-package flycheck
   :ensure t
-  :hook (after-init . global-flycheck-mode))
+  :hook (after-init . global-flycheck-mode)
+  :diminish
+  )
 
 ;; ------------------------------------------------------------------------
 ;; rainbow-mode
 
 (use-package rainbow-mode
-  :hook (emacs-lisp-mode text-mode lisp-mode web-mode))
+  :hook (emacs-lisp-mode text-mode lisp-mode web-mode)
+  :diminish
+  )
 
 ;; ------------------------------------------------------------------------
 ;; markdown-mode
@@ -345,8 +353,9 @@
   :mode ("\\.md\\'" . markdown-mode)
   :init (setq markdown-command "multimarkdown")
   :bind (:map markdown-mode-map
-              ("C-c C-e" . markdown-do)))
-
+              ("C-c C-e" . markdown-do))
+  :diminish
+  )
 
 ;; python -m pip install 'python-lsp-server[all]'
 
@@ -399,6 +408,7 @@
   (push '("\\*docker\\-.+" :regexp t :height 15) popwin:special-display-config)
   (push '("*HTTP Response*" :height 15) popwin:special-display-config)
   (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
+  :diminish
   )
 
 ;; ------------------------------------------------------------------------

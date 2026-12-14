@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-14 15:08:03
+;; Last Update: 2026-12-14 17:15:15
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -292,18 +292,19 @@
          helm-c-yasnippet helm-dash helm-descbinds helm-flyspell
          helm-google helm-gtags helm-projectile helm-smex
          highlight-indent-guides highlight-symbol howdoi
-         imenu-anywhere imenu-list imenus japanese-holidays jedi
-         js2-refactor json-mode json-navigator magit magit-find-file
-         markdown-mode markdown-toc multi-term nginx-mode ompany-dwim
-         osx-clipboard osx-trash package-utils peep-dired php-eldoc
-         pippel plantuml-mode popwin pos-tip powershell projectile
-         python-mode qiita quickrun rainbow-delimiters rainbow-mode
-         recentf-ext request restclient restclient-helm scratch-pop
-         sequential-command shell-pop smart-mode-line smooth-scroll
-         smooth-scrolling ssh textile-mode tide tuareg typescript-mode
-         uimage undo-tree vertico vi-tilde-fringe vimrc-mode w3m
-         wanderlust web-mode which-key which-key-posframe xah-lookup
-         xterm-color yagist yasnippet-snippets)))
+         imenu-anywhere imenu-list imenus indent-bars
+         japanese-holidays jedi js2-refactor json-mode json-navigator
+         magit magit-find-file markdown-mode markdown-toc mmm-mode
+         multi-term nginx-mode ompany-dwim osx-clipboard osx-trash
+         package-utils peep-dired php-eldoc pippel plantuml-mode
+         popwin pos-tip powershell projectile python-mode qiita
+         quickrun rainbow-delimiters rainbow-mode recentf-ext request
+         restclient restclient-helm scratch-pop sequential-command
+         shell-pop smart-mode-line smooth-scroll smooth-scrolling ssh
+         textile-mode tide tuareg typescript-mode uimage undo-tree
+         vertico vi-tilde-fringe vimrc-mode w3m wanderlust web-mode
+         which-key which-key-posframe xah-lookup xterm-color yagist
+         yaml-mode yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

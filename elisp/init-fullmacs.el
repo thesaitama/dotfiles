@@ -365,9 +365,52 @@
 
 (use-package rainbow-mode
   :if (locate-library "rainbow-mode")
+  :ensure t
   :hook (emacs-lisp-mode text-mode lisp-mode web-mode)
   :diminish
   )
+
+;; ------------------------------------------------------------------------
+;; highlight-indent-guides
+
+(use-package highlight-indent-guides
+  :if (locate-library "highlight-indent-guides")
+  :ensure t
+  :hook
+  ((yaml-mode) . highlight-indent-guides-mode)
+  :custom
+  (highlight-indent-guides-auto-enabled t)
+  (highlight-indent-guides-responsive t)
+  (highlight-indent-guides-method 'character)
+  :diminish
+)
+
+;; ------------------------------------------------------------------------
+;; indent-bars
+
+;; (use-package indent-bars
+;;   :if (locate-library "indent-bars")
+;;   :ensure t
+;;   :custom
+;;   (indent-bars-no-descend-lists 'skip) ; prevent extra bars in nested lists + skip intermediate bars
+;;   (indent-bars-treesit-support t)
+;;   (indent-bars-treesit-ignore-blank-lines-types '("module"))
+;;   ;; Add other languages as needed; check the wiki
+;;   (indent-bars-treesit-scope '((python function_definition class_definition for_statement
+;; 	  if_statement with_statement while_statement)))
+;;   ;; Note: wrap likely not be needed if no-descend-list is enough
+;;   ;;(indent-bars-treesit-wrap '((python argument_list parameters ; for python, as an example
+;;   ;;				      list list_comprehension
+;;   ;;				      dictionary dictionary_comprehension
+;;   ;;				      parenthesized_expression subscript)))
+;;   :hook ((python-base-mode yaml-mode) . indent-bars-mode))
+
+;; ------------------------------------------------------------------------
+;; yaml-mode
+
+(use-package yaml-mode
+  :if (locate-library "yaml-mode")
+  :ensure t)
 
 ;; ------------------------------------------------------------------------
 ;; markdown-mode
@@ -399,6 +442,49 @@
    ("\\.erb\\'" . web-mode)
    ("\\.mustache\\'" . web-mode)
    ("\\.djhtml\\'" . web-mode)))
+
+;; ------------------------------------------------------------------------
+;; typescript-mode
+
+(use-package typescript-mode
+  :if (locate-library "typescript-mode")
+  :config
+  (setq typescript-indent-level 2)
+  (add-hook 'typescript-mode-hook
+          (lambda ()
+            (interactive)
+            (mmm-mode)
+            )))
+
+(use-package mmm-mode
+  :if (locate-library "web-mode")
+  :ensure t
+  :commands mmm-mode
+  :mode (("\\.tsx\\'" . typescript-mode))
+  :config
+  (setq mmm-global-mode t)
+  (setq mmm-submode-decoration-level 0)
+  (mmm-add-classes
+   '((mmm-jsx-mode
+      :submode web-mode
+      :face mmm-code-submode-face
+      :front "\\(return\s\\|n\s\\|(\n\s*\\)<"
+      :front-offset -1
+      :back ">\n?\s*)\n}\n"
+      :back-offset 1
+      )))
+  (mmm-add-mode-ext-class 'typescript-mode nil 'mmm-jsx-mode)
+
+  (defun mmm-reapply ()
+    (mmm-mode)
+    (mmm-mode))
+
+  (add-hook 'after-save-hook
+            (lambda ()
+              (when (string-match-p "\\.tsx?" buffer-file-name)
+                (mmm-reapply)
+                )))
+  )
 
 ;; ------------------------------------------------------------------------
 ;; popwin

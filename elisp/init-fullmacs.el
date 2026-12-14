@@ -31,6 +31,15 @@
 ;; M-x list-packages
 ;; M-x package-list-packages
 
+(require 'package)
+
+; Add package-archives
+(add-to-list 'package-archives '("melpa" . "http://melpa.milkbox.net/packages/") t)
+;; (add-to-list 'package-archives '("marmalade" . "http://marmalade-repo.org/packages/"))
+
+; Initialize
+(package-initialize)
+
 ;; ------------------------------------------------------------------------
 ;; load basic settings
 
@@ -326,7 +335,7 @@
               ("C-c p" . projectile-command-map)
               )
   :diminish
-)
+  )
 
 ;; ------------------------------------------------------------------------
 ;; flycheck

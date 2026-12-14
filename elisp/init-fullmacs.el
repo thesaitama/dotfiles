@@ -323,6 +323,25 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; dired-preview
+
+(use-package dired-preview
+  :if (locate-library "dired-preview")
+  :ensure t
+  :hook (dired-mode . dired-preview-mode)
+  :custom
+  (dired-preview-delay 0.7)
+  (dired-preview-max-size (* (expt 2 20) 10)) ; upto 10MB
+  (dired-preview-ignored-extensions-regexp
+   (concat "\\."
+           "\\(mkv\\|webm\\|mp4\\|mp3\\|ogg\\|m4a\\|flac\\|wav"
+           "\\|gz\\|zst\\|tar\\|xz\\|rar\\|zip\\|iso\\|epub\\)"))
+  (dired-preview-display-action-alist
+   '((display-buffer-in-side-window)
+     (side . right)
+     (width . 0.5))))
+
+;; ------------------------------------------------------------------------
 ;; git-gutter
 
 ;; (use-package git-gutter
@@ -381,7 +400,7 @@
   :custom
   (highlight-indent-guides-auto-enabled t)
   (highlight-indent-guides-responsive t)
-  (highlight-indent-guides-method 'character)
+  (highlight-indent-guides-method 'column)
   :diminish
 )
 

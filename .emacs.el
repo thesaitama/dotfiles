@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-14 17:15:15
+;; Last Update: 2026-12-14 18:31:12
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -283,8 +283,8 @@
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
          apache-mode auto-complete avy bm comment-tags company-dwim
          company-dwin company-quickhelp company-statistics consult
-         consult-dir dired-narrow dired-subtree dumb-jump
-         edit-indirect editorconfig elpy elscreen
+         consult-dir dired-narrow dired-preview dired-subtree
+         dumb-jump edit-indirect editorconfig elpy elscreen
          emacs-highlight-indent-guides emamux esup
          exec-path-from-shell expand-region flycheck flycheck-plantuml
          flycheck-popup-tip flyspell-popup foreign-regexp fuzzy

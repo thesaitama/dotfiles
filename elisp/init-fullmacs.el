@@ -53,11 +53,9 @@
   :custom
   (vertico-cycle t)
   (vertico-count 10)
-
   (setq enable-recursive-minibuffers t)
   (define-key vertico-map "DEL" #'vertico-directory-delete-char)
   (keymap-set vertico-map "C-l" #'vertico-directory-up)
-
   )
 
 (use-package vertico-directory
@@ -113,7 +111,6 @@
          ("C-x b" . consult-buffer)
          ("M-y"   . consult-yank-pop)
          ("M-g g" . consult-goto-line)
-         ("M-g M-g" . consult-goto-line)
          ("M-g i" . consult-imenu)
          ("M-g o" . consult-outline)
          ("M-s l" . consult-line)
@@ -124,6 +121,8 @@
   :init
   (setq register-preview-delay 0.5
         register-preview-function #'consult-register-format)
+  (setq xref-show-xrefs-function #'consult-xref
+        xref-show-definitions-function #'consult-xref)
   :custom
   (autoload 'projectile-project-root "projectile")
   :config
@@ -169,28 +168,6 @@
   (marginalia-mode)
   :custom
   (marginalia-align 'right))
-
-;; ------------------------------------------------------------------------
-;; recentf
-
-(use-package recentf
-  :if (locate-library "recentf")
-  :config
-  (setq recentf-max-saved-items 15)
-  (setq recentf-exclude '(".recentf" "^/ssh:"))
-  (setq recentf-auto-cleanup 'never)
-
-  (setq recentf-auto-save-timer
-        (run-with-idle-timer 30 t 'recentf-save-list))
-  (recentf-mode 1)
-  (defun recentf-save-list-inhibit-message:around (orig-func &rest args)
-    (setq inhibit-message t)
-    (apply orig-func args)
-    (setq inhibit-message nil)
-    'around)
-  (advice-add 'recentf-cleanup   :around 'recentf-save-list-inhibit-message:around)
-  (advice-add 'recentf-save-list :around 'recentf-save-list-inhibit-message:around)
-  )
 
 ;; ------------------------------------------------------------------------
 ;; embark
@@ -400,7 +377,7 @@
   :custom
   (highlight-indent-guides-auto-enabled t)
   (highlight-indent-guides-responsive t)
-  (highlight-indent-guides-method 'column)
+  (highlight-indent-guides-method ':column)
   :diminish
   )
 

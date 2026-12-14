@@ -275,19 +275,34 @@
 (setq case-fold-search t)
 (setq isearch-case-fold-search t)
 
-(defadvice isearch-mode
-    (around isearch-mode-default-string
-            (forward &optional regexp op-fun recursive-edit word-p) activate)
-  (if (and transient-mark-mode mark-active (not (eq (mark) (point))))
-      (progn
-        (isearch-update-ring (buffer-substring-no-properties (mark) (point)))
-        (deactivate-mark)
-        ad-do-it
-        (if (not forward)
-            (isearch-repeat-backward)
-          (goto-char (mark))
-          (isearch-repeat-forward)))
-    ad-do-it))
+;; (defadvice isearch-mode
+;;     (around isearch-mode-default-string
+;;             (forward &optional regexp op-fun recursive-edit word-p) activate)
+;;   (if (and transient-mark-mode mark-active (not (eq (mark) (point))))
+;;       (progn
+;;         (isearch-update-ring (buffer-substring-no-properties (mark) (point)))
+;;         (deactivate-mark)
+;;         ad-do-it
+;;         (if (not forward)
+;;             (isearch-repeat-backward)
+;;           (goto-char (mark))
+;;           (isearch-repeat-forward)))
+;;     ad-do-it))
+
+(defun my-isearch-mode-default-string-advice (orig-fun &rest args)
+  (let ((forward (car args)))
+    (if (and transient-mark-mode mark-active (not (eq (mark) (point))))
+        (let ((m (mark)))
+          (isearch-update-ring (buffer-substring-no-properties (mark) (point)))
+          (deactivate-mark)
+          (apply orig-fun args) ; ad-do-it
+          (if (not forward)
+              (isearch-repeat-backward)
+            (progn
+              (goto-char m)
+              (isearch-repeat-forward))))
+      (apply orig-fun args))))
+(advice-add 'isearch-mode-default-string :around #'my-isearch-mode-default-string-advice)
 
 ;; ------------------------------------------------------------------------
 ;; imenu
@@ -339,11 +354,16 @@
 (if (fboundp 'electric-pair-mode)
     (progn
       (electric-pair-mode 1)
-      (defadvice electric-pair-post-self-insert-function
-          (around electric-pair-post-self-insert-function-around activate)
+      ;; (defadvice electric-pair-post-self-insert-function
+      ;;     (around electric-pair-post-self-insert-function-around activate)
+      ;;   "Don't insert the closing pair in comments or strings."
+      ;;   (unless (nth 8 (save-excursion (syntax-ppss (1- (point)))))
+      ;;     ad-do-it))
+      (defun my-electric-pair-post-self-insert-advice (orig-fun &rest args)
         "Don't insert the closing pair in comments or strings."
         (unless (nth 8 (save-excursion (syntax-ppss (1- (point)))))
-          ad-do-it))
+          (apply orig-fun args)))
+      (advice-add 'electric-pair-post-self-insert-function :around #'my-electric-pair-post-self-insert-advice)
       )
   )
 

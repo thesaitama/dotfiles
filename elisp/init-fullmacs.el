@@ -46,6 +46,7 @@
 ;; vertico
 
 (use-package vertico
+  :if (locate-library "vertico")
   :ensure t
   :init
   (vertico-mode 1)
@@ -60,6 +61,7 @@
   )
 
 (use-package vertico-directory
+  :if (locate-library "vertico-directory")
   :after vertico
   :ensure nil
   :bind (:map vertico-map
@@ -105,6 +107,7 @@
 ;; consult
 
 (use-package consult
+  :if (locate-library "consult")
   :ensure t
   :bind (
          ("C-x b" . consult-buffer)
@@ -138,6 +141,7 @@
 ;; orderless
 
 (use-package orderless
+  :if (locate-library "orderless")
   :ensure t
   :custom
   (completion-styles '(orderless basic))
@@ -157,6 +161,7 @@
 ;; marginalia
 
 (use-package marginalia
+  :if (locate-library "marginalia")
   :ensure t
   :bind (:map minibuffer-local-map
               ("M-A" . marginalia-cycle))
@@ -169,6 +174,7 @@
 ;; recentf
 
 (use-package recentf
+  :if (locate-library "recentf")
   :config
   (setq recentf-max-saved-items 15)
   (setq recentf-exclude '(".recentf" "^/ssh:"))
@@ -190,6 +196,7 @@
 ;; embark
 
 (use-package embark
+  :if (locate-library "embark")
   :ensure t
   :bind
   (("C-." . embark-act)
@@ -205,6 +212,7 @@
           embark-isearch-highlight-indicator)))
 
 (use-package embark-consult
+  :if (locate-library "embark-consult")
   :ensure t
   :hook
   (embark-collect-mode . consult-preview-at-point-mode))
@@ -233,12 +241,14 @@
   )
 
 (use-package diminish
+  :if (locate-library "diminish")
   :ensure t)
 
 ;; ------------------------------------------------------------------------
 ;; undo-tree
 
 (use-package undo-tree
+  :if (locate-library "undo-tree")
   :ensure t
   :init
   (global-undo-tree-mode)
@@ -262,6 +272,7 @@
 ;; company
 
 (use-package company
+  :if (locate-library "company")
   :ensure t
   :after company-statistics
   :bind (("M-<tab>" . company-complete)
@@ -305,6 +316,7 @@
 ;; magit
 
 (use-package magit
+  :if (locate-library "magit")
   :ensure t
   :bind (("C-x g" . magit-status)
          ("C-x M-g" . magit-dispatch))

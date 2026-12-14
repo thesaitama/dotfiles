@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-14 14:46:54
+;; Last Update: 2026-12-14 15:08:03
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -282,8 +282,9 @@
  '(package-selected-packages
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
          apache-mode auto-complete avy bm comment-tags company-dwim
-         company-dwin consult consult-dir dired-narrow dired-subtree
-         dumb-jump edit-indirect editorconfig elpy elscreen
+         company-dwin company-quickhelp company-statistics consult
+         consult-dir dired-narrow dired-subtree dumb-jump
+         edit-indirect editorconfig elpy elscreen
          emacs-highlight-indent-guides emamux esup
          exec-path-from-shell expand-region flycheck flycheck-plantuml
          flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
@@ -293,9 +294,9 @@
          highlight-indent-guides highlight-symbol howdoi
          imenu-anywhere imenu-list imenus japanese-holidays jedi
          js2-refactor json-mode json-navigator magit magit-find-file
-         markdown-toc multi-term nginx-mode ompany-dwim osx-clipboard
-         osx-trash package-utils peep-dired php-eldoc pippel
-         plantuml-mode popwin pos-tip powershell projectile
+         markdown-mode markdown-toc multi-term nginx-mode ompany-dwim
+         osx-clipboard osx-trash package-utils peep-dired php-eldoc
+         pippel plantuml-mode popwin pos-tip powershell projectile
          python-mode qiita quickrun rainbow-delimiters rainbow-mode
          recentf-ext request restclient restclient-helm scratch-pop
          sequential-command shell-pop smart-mode-line smooth-scroll

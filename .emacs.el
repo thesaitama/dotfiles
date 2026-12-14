@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-13 21:11:34
+;; Last Update: 2026-12-14 14:46:54
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install

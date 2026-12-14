@@ -31,9 +31,14 @@
 ;; M-x list-packages
 ;; M-x package-list-packages
 
-(require 'package)
-(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+(defconst t-emacs-dir
+  (eval-when-compile (file-truename user-emacs-directory))
+  "The path to the currently loaded .emacs.d directory.")
 
+
+(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org") t)
+(unless package-archive-contents (package-refresh-contents))
 (package-initialize)
 
 ;; ------------------------------------------------------------------------
@@ -211,24 +216,24 @@
 ;; ------------------------------------------------------------------------
 ;; smart-mode-line
 
-(use-package smart-mode-line
-  :ensure t
-  :init
-  (setq sml/no-confirm-load-theme t)
-  (setq sml/theme 'respectful) ;; 'dark, 'light, 'respectful
-  :config
-  (sml/setup)
-  )
+;; (use-package smart-mode-line
+;;   :ensure t
+;;   :init
+;;   (setq sml/no-confirm-load-theme t)
+;;   (setq sml/theme 'respectful) ;; 'dark, 'light, 'respectful
+;;   :config
+;;   (sml/setup)
+;;   )
 
-(with-eval-after-load 'smart-mode-line
-  (add-hook 'after-save-hook
-            (lambda ()
-              (let ((orig-fg (face-background 'mode-line)))
-                (set-face-background 'mode-line "respectful green")
-                (run-with-idle-timer 0.1 nil
-                                     (lambda (fg) (set-face-background 'mode-line fg))
-                                     orig-fg))))
-  )
+;; (with-eval-after-load 'smart-mode-line
+;;   (add-hook 'after-save-hook
+;;             (lambda ()
+;;               (let ((orig-fg (face-background 'mode-line)))
+;;                 (set-face-background 'mode-line "respectful green")
+;;                 (run-with-idle-timer 0.1 nil
+;;                                      (lambda (fg) (set-face-background 'mode-line fg))
+;;                                      orig-fg))))
+;;   )
 
 (use-package diminish
   :ensure t)
@@ -286,16 +291,16 @@
   :diminish
   )
 
-(use-package company-statistics
-  :ensure t
-  :init
-  (company-statistics-mode))
+;; (use-package company-statistics
+;;   :ensure t
+;;   :init
+;;   (company-statistics-mode))
 
-(use-package company-quickhelp
-  :ensure t
-  :after company
-  :config
-  (company-quickhelp-mode 1))
+;; (use-package company-quickhelp
+;;   :ensure t
+;;   :after company
+;;   :config
+;;   (company-quickhelp-mode 1))
 
 ;; ------------------------------------------------------------------------
 ;; magit
@@ -309,12 +314,12 @@
 ;; ------------------------------------------------------------------------
 ;; git-gutter
 
-(use-package git-gutter
-  :hook (prog-mode . git-gutter-mode)
-  :config
-  (setq git-gutter:update-interval 0.02)
-  :diminish
-  )
+;; (use-package git-gutter
+;;   :hook (prog-mode . git-gutter-mode)
+;;   :config
+;;   (setq git-gutter:update-interval 0.02)
+;;   :diminish
+;;   )
 
 ;; (use-package git-gutter-fringe
 ;;   :ensure t)
@@ -322,30 +327,31 @@
 ;; ------------------------------------------------------------------------
 ;; projectile
 
-(use-package projectile
-  :ensure t
-  :init
-  (projectile-mode +1)
-  :bind (:map projectile-mode-map
-              ("s-p" . projectile-command-map)
-              ("C-c p" . projectile-command-map)
-              )
-  :diminish
-  )
+;; (use-package projectile
+;;   :ensure t
+;;   :init
+;;   (projectile-mode +1)
+;;   :bind (:map projectile-mode-map
+;;               ("s-p" . projectile-command-map)
+;;               ("C-c p" . projectile-command-map)
+;;               )
+;;   :diminish
+;;   )
 
 ;; ------------------------------------------------------------------------
 ;; flycheck
 
-(use-package flycheck
-  :ensure t
-  :hook (after-init . global-flycheck-mode)
-  :diminish
-  )
+;; (use-package flycheck
+;;   :ensure t
+;;   :hook (after-init . global-flycheck-mode)
+;;   :diminish
+;;   )
 
 ;; ------------------------------------------------------------------------
 ;; rainbow-mode
 
 (use-package rainbow-mode
+  :if (locate-library "rainbow-mode")
   :hook (emacs-lisp-mode text-mode lisp-mode web-mode)
   :diminish
   )
@@ -353,68 +359,68 @@
 ;; ------------------------------------------------------------------------
 ;; markdown-mode
 
-(use-package markdown-mode
-  :ensure t
-  :mode ("\\.md\\'" . markdown-mode)
-  :init (setq markdown-command "multimarkdown")
-  :bind (:map markdown-mode-map
-              ("C-c C-e" . markdown-do))
-  :diminish
-  )
+;; (use-package markdown-mode
+;;   :ensure t
+;;   :mode ("\\.md\\'" . markdown-mode)
+;;   :init (setq markdown-command "multimarkdown")
+;;   :bind (:map markdown-mode-map
+;;               ("C-c C-e" . markdown-do))
+;;   :diminish
+;;   )
 
 ;; python -m pip install 'python-lsp-server[all]'
 
 ;; ------------------------------------------------------------------------
 ;; web-mode
 
-(use-package web-mode
-  :ensure t
-  :mode
-  (("\\.phtml\\'" . web-mode)
-   ("\\.php\\'" . web-mode)
-   ("\\.tpl\\'" . web-mode)
-   ("\\.[agj]sp\\'" . web-mode)
-   ("\\.as[cp]x\\'" . web-mode)
-   ("\\.erb\\'" . web-mode)
-   ("\\.mustache\\'" . web-mode)
-   ("\\.djhtml\\'" . web-mode)))
+;; (use-package web-mode
+;;   :ensure t
+;;   :mode
+;;   (("\\.phtml\\'" . web-mode)
+;;    ("\\.php\\'" . web-mode)
+;;    ("\\.tpl\\'" . web-mode)
+;;    ("\\.[agj]sp\\'" . web-mode)
+;;    ("\\.as[cp]x\\'" . web-mode)
+;;    ("\\.erb\\'" . web-mode)
+;;    ("\\.mustache\\'" . web-mode)
+;;    ("\\.djhtml\\'" . web-mode)))
 
 ;; ------------------------------------------------------------------------
 ;; popwin
 
-(use-package popwin
-  :ensure t
-  :config
-  (popwin-mode 1)
-  (setq popwin:popup-window-position 'bottom)
-  (setq popwin:popup-window-height 0.4)
-  (setq special-display-function 'popwin:special-display-popup-window)
-  ;; (push '(dired-mode :position top) popwin:special-display-config)
-  (push '(compilation-mode :noselect t) popwin:special-display-config)
-  (push '("*grep*" :noselect t) popwin:special-display-config)
-  (push '("\\*e?shell\\*" :regexp t :height 15) popwin:special-display-config)
-  (push '("*bash*" :height 15) popwin:special-display-config)
-  (push '("*cmd*" :height 15) popwin:special-display-config)
-  (push '("*PowerShell*" :height 15) popwin:special-display-config)
-  (push '("*compilation*" :height 15) popwin:special-display-config)
-  (push '("*quickrun*" :height 15) popwin:special-display-config)
-;; (push '("*comment-tags*" :height 15) popwin:special-display-config)
-  (push '("*Flycheck errors*" :height 15) popwin:special-display-config)
-  (push '("*Typescript*" :height 15) popwin:special-display-config)
-  (push '("*ruby*" :height 15) popwin:special-display-config)
-  (push '("*pry*" :height 15) popwin:special-display-config)
-  (push '("\\*[Ii]?[Pp]ython.+" :regexp t :height 15) popwin:special-display-config)
-  (push '("*SQL*" :height 15) popwin:special-display-config)
-  (push '("*Ilist*" :height 15) popwin:special-display-config)
-  (push '("*info*" :height 20) popwin:special-display-config)
-  (push '("*eww*" :height 20 :noselect t) popwin:special-display-config)
-  (push '("*wclock*" :height 7) popwin:special-display-config)
-  (push '(" *undo-tree*" :width 0.2 :position right) popwin:special-display-config)
-  (push '("\\*docker\\-.+" :regexp t :height 15) popwin:special-display-config)
-  (push '("*HTTP Response*" :height 15) popwin:special-display-config)
-  (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
-  :diminish
-  )
+;; (use-package popwin
+;;   :ensure t
+;;   :config
+;;   (popwin-mode 1)
+;;   (setq popwin:popup-window-position 'bottom)
+;;   (setq popwin:popup-window-height 0.4)
+;;   (setq special-display-function 'popwin:special-display-popup-window)
+;;   ;; (push '(dired-mode :position top) popwin:special-display-config)
+;;   (push '(compilation-mode :noselect t) popwin:special-display-config)
+;;   (push '("*grep*" :noselect t) popwin:special-display-config)
+;;   (push '("\\*e?shell\\*" :regexp t :height 15) popwin:special-display-config)
+;;   (push '("*bash*" :height 15) popwin:special-display-config)
+;;   (push '("*cmd*" :height 15) popwin:special-display-config)
+;;   (push '("*PowerShell*" :height 15) popwin:special-display-config)
+;;   (push '("*compilation*" :height 15) popwin:special-display-config)
+;;   (push '("*quickrun*" :height 15) popwin:special-display-config)
+;; ;; (push '("*comment-tags*" :height 15) popwin:special-display-config)
+;;   (push '("*Flycheck errors*" :height 15) popwin:special-display-config)
+;;   (push '("*Typescript*" :height 15) popwin:special-display-config)
+;;   (push '("*ruby*" :height 15) popwin:special-display-config)
+;;   (push '("*pry*" :height 15) popwin:special-display-config)
+;;   (push '("\\*[Ii]?[Pp]ython.+" :regexp t :height 15) popwin:special-display-config)
+;;   (push '("*SQL*" :height 15) popwin:special-display-config)
+;;   (push '("*Ilist*" :height 15) popwin:special-display-config)
+;;   (push '("*info*" :height 20) popwin:special-display-config)
+;;   (push '("*eww*" :height 20 :noselect t) popwin:special-display-config)
+;;   (push '("*wclock*" :height 7) popwin:special-display-config)
+;;   (push '(" *undo-tree*" :width 0.2 :position right) popwin:special-display-config)
+;;   (push '("\\*docker\\-.+" :regexp t :height 15) popwin:special-display-config)
+;;   (push '("*HTTP Response*" :height 15) popwin:special-display-config)
+;;   (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
+;;   :diminish
+;;   )
 
 ;; ------------------------------------------------------------------------
 ;; os switch

@@ -239,7 +239,7 @@ if [ "$(uname)" == 'Darwin' ]; then
                     sed 's/A::/\/Applications\//' |
                     sed $open_path_u)
       # echo $open_path
-      open -a "$open_path.app"
+      open -a "$open_path.app" && echo $app_path
       # in tmux, emacs terminal excute and exit
       # [ -n "$TMUX" ] && exit
       # [ $TERM == 'eterm-color' ] && exit

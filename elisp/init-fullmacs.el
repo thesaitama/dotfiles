@@ -386,7 +386,10 @@
 
 (use-package yaml-mode
   :if (locate-library "yaml-mode")
-  :ensure t)
+  :ensure t
+  :mode
+  ("\\.yaml\\'" "\\.yml\\'")
+  )
 
 ;; ------------------------------------------------------------------------
 ;; markdown-mode
@@ -501,6 +504,21 @@
               (when (string-match-p "\\.tsx?" buffer-file-name)
                 (mmm-reapply)
                 )))
+  )
+
+;; ------------------------------------------------------------------------
+;; docker
+
+(use-package docker
+  :if (locate-library "docker")
+  :ensure t
+  :defer t
+  )
+
+(use-package dockerfile-mode
+  :if (locate-library "dockerfile-mode")
+  :ensure t
+  :defer t
   )
 
 ;; ------------------------------------------------------------------------

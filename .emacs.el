@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-15 21:07:16
+;; Last Update: 2026-12-16 08:29:25
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -279,32 +279,35 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(dired-preview-ignored-extensions
+   (concat "\\." "\\(mkv\\|webm\\|mp4\\|mp3\\|ogg\\|m4a\\|flac\\|wav"
+           "\\|gz\\|zst\\|tar\\|xz\\|rar\\|zip\\|iso\\|epub\\)") nil nil "Customized with use-package dired-preview")
  '(package-selected-packages
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
          apache-mode auto-complete avy bm comment-tags company-dwim
          company-dwin company-quickhelp company-statistics consult
-         consult-dir dired-narrow dired-preview dired-subtree
-         dumb-jump edit-indirect editorconfig elpy elscreen
-         emacs-highlight-indent-guides emamux esup
-         exec-path-from-shell expand-region flycheck flycheck-plantuml
-         flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
-         gitignore-mode google-this google-translate helm-ag helm-bm
-         helm-c-yasnippet helm-dash helm-descbinds helm-flyspell
-         helm-google helm-gtags helm-projectile helm-smex
-         highlight-indent-guides highlight-symbol howdoi
-         imenu-anywhere imenu-list imenus indent-bars
-         japanese-holidays jedi js2-refactor json-mode json-navigator
-         magit magit-find-file markdown-mode markdown-toc mmm-mode
-         multi-term nginx-mode ompany-dwim osx-clipboard osx-trash
-         package-utils peep-dired php-eldoc pippel plantuml-mode
-         popwin pos-tip powershell projectile python-mode qiita
-         quickrun rainbow-delimiters rainbow-mode recentf-ext request
-         restclient restclient-helm scratch-pop sequential-command
-         shell-pop smart-mode-line smooth-scroll smooth-scrolling ssh
-         textile-mode tide tuareg typescript-mode uimage undo-tree
-         vertico vi-tilde-fringe vimrc-mode w3m wanderlust web-mode
-         which-key which-key-posframe xah-lookup xterm-color yagist
-         yaml-mode yasnippet-snippets)))
+         consult-dir dired-narrow dired-preview dired-subtree docker
+         docker-compose-mode dockerfile-mode dumb-jump edit-indirect
+         editorconfig elpy elscreen emacs-highlight-indent-guides
+         emamux esup exec-path-from-shell expand-region flycheck
+         flycheck-plantuml flycheck-popup-tip flyspell-popup
+         foreign-regexp fuzzy gitignore-mode google-this
+         google-translate helm-ag helm-bm helm-c-yasnippet helm-dash
+         helm-descbinds helm-flyspell helm-google helm-gtags
+         helm-projectile helm-smex highlight-indent-guides
+         highlight-symbol howdoi imenu-anywhere imenu-list imenus
+         indent-bars japanese-holidays jedi js2-refactor json-mode
+         json-navigator magit magit-find-file markdown-mode
+         markdown-toc mmm-mode multi-term nginx-mode ompany-dwim
+         osx-clipboard osx-trash package-utils peep-dired php-eldoc
+         pippel plantuml-mode popwin pos-tip powershell projectile
+         python-mode qiita quickrun rainbow-delimiters rainbow-mode
+         recentf-ext request restclient restclient-helm scratch-pop
+         sequential-command shell-pop smart-mode-line smooth-scroll
+         smooth-scrolling ssh textile-mode tide tuareg typescript-mode
+         uimage undo-tree vertico vi-tilde-fringe vimrc-mode w3m
+         wanderlust web-mode which-key which-key-posframe xah-lookup
+         xterm-color yagist yaml-mode yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

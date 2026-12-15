@@ -17,12 +17,6 @@
 
 ;; ------------------------------------------------------------------------
 
-
-;; ------------------------------------------------------------------------
-;; for compatibility
-
-;; ------------------------------------------------------------------------
-
 (setq initial-scratch-message ";; saitamacs\n")
 
 ;; ------------------------------------------------------------------------
@@ -388,26 +382,6 @@
 )
 
 ;; ------------------------------------------------------------------------
-;; indent-bars
-
-;; (use-package indent-bars
-;;   :if (locate-library "indent-bars")
-;;   :ensure t
-;;   :custom
-;;   (indent-bars-no-descend-lists 'skip) ; prevent extra bars in nested lists + skip intermediate bars
-;;   (indent-bars-treesit-support t)
-;;   (indent-bars-treesit-ignore-blank-lines-types '("module"))
-;;   ;; Add other languages as needed; check the wiki
-;;   (indent-bars-treesit-scope '((python function_definition class_definition for_statement
-;; 	  if_statement with_statement while_statement)))
-;;   ;; Note: wrap likely not be needed if no-descend-list is enough
-;;   ;;(indent-bars-treesit-wrap '((python argument_list parameters ; for python, as an example
-;;   ;;				      list list_comprehension
-;;   ;;				      dictionary dictionary_comprehension
-;;   ;;				      parenthesized_expression subscript)))
-;;   :hook ((python-base-mode yaml-mode) . indent-bars-mode))
-
-;; ------------------------------------------------------------------------
 ;; yaml-mode
 
 (use-package yaml-mode
@@ -427,7 +401,31 @@
   :diminish
   )
 
-;; python -m pip install 'python-lsp-server[all]'
+;; ------------------------------------------------------------------------
+;; eglot
+
+(use-package eglot
+  :ensure nil
+  :hook  (((python-mode python-ts-mode) . eglot-ensure)
+          ((typescript-mode typescript-ts-mode  tsx-ts-mode) . eglot-ensure))
+  :config
+  ;; (add-to-list 'eglot-server-programs '((python-mode python-ts-mode) "basedpyright-langserver" "--stdio"))
+  (add-to-list 'eglot-server-programs '(typescript-mode . ("/opt/homebrew/bin/typescript-language-server" "--stdio")))
+  :bind (:map eglot-mode-map
+              ("C-c r" . eglot-rename)
+              ("C-c a" . eglot-code-actions)
+              ("C-c d" . eglot-documentation-at-point))
+  )
+
+;; ------------------------------------------------------------------------
+;; python-mode
+
+;; pipx install 'python-lsp-server[all]'
+
+(use-package python-mode
+  :ensure nil
+  :hook
+  (python-mode . eglot-ensure))
 
 ;; ------------------------------------------------------------------------
 ;; web-mode
@@ -448,15 +446,32 @@
 ;; ------------------------------------------------------------------------
 ;; typescript-mode
 
+;; brew install nodebrew
+;; nodebrew setup
+;; nodebrew install-binary stable
+;; npm install -g typescript-language-server typescript
+
+(use-package exec-path-from-shell
+  :if (locate-library "exec-path-from-shell")
+  :ensure t
+  :after
+  (exec-path-from-shell-initialize)
+  )
+
 (use-package typescript-mode
   :if (locate-library "typescript-mode")
+  :ensure t
   :config
   (setq typescript-indent-level 2)
   (add-hook 'typescript-mode-hook
           (lambda ()
             (interactive)
             (mmm-mode)
-            )))
+            ))
+  )
+
+(with-eval-after-load 'typescript-mode
+  '(add-hook 'js-mode-hook #'add-node-modules-path))
 
 (use-package mmm-mode
   :if (locate-library "web-mode")

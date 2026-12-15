@@ -1,4 +1,4 @@
-;;; cnf-program.el --- thesaitama Emacs configuration
+;;; cnf-program-27.el --- thesaitama Emacs configuration
 
 ;;; Commentary:
 ;;
@@ -866,5 +866,5 @@
 
 ;; ------------------------------------------------------------------------
 
-(provide 'cnf-program.el)
-;;; cnf-program.el ends here
+(provide 'cnf-program-27.el)
+;;; cnf-program-27.el ends here

@@ -8,7 +8,7 @@
 
 # thesaitama@ .bashrc
 
-# Last Update: 2023-02-03 15:00:50
+# Last Update: 2026-12-19 20:11:22
 
 # ------------------------------------------------------------------------
 # Env (shell)
@@ -160,6 +160,7 @@ colortest_tc() {
 
 # ------------------------------------------------------------------------
 # bash-completion
+# > brew install bash-completion@2
 # > sudo port install bash-completion
 # path: /opt/local/etc/bash_completion.d
 # add: '+bash_completion' >> /opt/local/etc/macports/variants.conf

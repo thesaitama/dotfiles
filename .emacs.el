@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-16 08:29:25
+;; Last Update: 2026-12-19 20:42:05
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -300,14 +300,15 @@
          json-navigator magit magit-find-file markdown-mode
          markdown-toc mmm-mode multi-term nginx-mode ompany-dwim
          osx-clipboard osx-trash package-utils peep-dired php-eldoc
-         pippel plantuml-mode popwin pos-tip powershell projectile
-         python-mode qiita quickrun rainbow-delimiters rainbow-mode
-         recentf-ext request restclient restclient-helm scratch-pop
-         sequential-command shell-pop smart-mode-line smooth-scroll
-         smooth-scrolling ssh textile-mode tide tuareg typescript-mode
-         uimage undo-tree vertico vi-tilde-fringe vimrc-mode w3m
-         wanderlust web-mode which-key which-key-posframe xah-lookup
-         xterm-color yagist yaml-mode yasnippet-snippets)))
+         php-mode pippel plantuml-mode popwin pos-tip powershell
+         projectile python-mode qiita quickrun rainbow-delimiters
+         rainbow-mode recentf-ext request restclient restclient-helm
+         scratch-pop sequential-command shell-pop smart-mode-line
+         smooth-scroll smooth-scrolling ssh textile-mode tide tuareg
+         typescript-mode uimage undo-tree vertico vi-tilde-fringe
+         vimrc-mode w3m wanderlust web-mode which-key
+         which-key-posframe xah-lookup xterm-color yagist yaml-mode
+         yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

@@ -507,6 +507,49 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; php-mode
+
+(defun my-php-mode-setup ()
+  "My PHP-mode hook."
+  (subword-mode 1)
+  (setq show-trailing-whitespace t)
+
+  (setq-local page-delimiter "\\_<\\(class\\|function\\|namespace\\)\\_>.+$")
+
+  (require 'flycheck-phpstan)
+  (flycheck-mode t)
+  (add-to-list 'flycheck-disabled-checkers 'php-phpmd)
+  (add-to-list 'flycheck-disabled-checkers 'php-phpcs))
+
+(use-package php-mode
+  :if (locate-library "php-mode")
+  :ensure t
+  :hook ((php-mode . my-php-mode-setup))
+  :custom
+  (php-manual-url 'ja)
+  (php-mode-coding-style 'psr2)
+  (php-mode-template-compatibility nil)
+  :config
+  (bind-key "[" (smartchr "[]" "array()" "[[]]") php-mode-map)
+  (bind-key "]" (smartchr "array " "]" "]]")     php-mode-map)
+  ;; (bind-key "C-}" 'cedit-barf php-mode-map)
+  ;; (bind-key "C-)" 'cedit-slurp php-mode-map)
+  (bind-key "C-c C-c" 'psysh-eval-region         php-mode-map)
+  (bind-key "<f6>" 'phpunit-current-project      php-mode-map)
+  (bind-key "C-c C--" 'php-current-class php-mode-map)
+  (bind-key "C-c C-=" 'php-current-namespace php-mode-map))
+
+;; ------------------------------------------------------------------------
+;; bat-mode
+
+(use-package bat-mode
+  :if (locate-library "bat-mode")
+  :ensure nil
+  :mode ("\\.\\(bat\\|cmd\\)\\'" . bat-mode)
+  :hook (bat-mode . (lambda ()
+                      (setq-local indent-tabs-mode t))))
+
+;; ------------------------------------------------------------------------
 ;; docker
 
 (use-package docker
@@ -520,6 +563,19 @@
   :ensure t
   :defer t
   )
+
+;; ------------------------------------------------------------------------
+;; google-translate
+
+(use-package google-translate
+  :if (locate-library "google-translate")
+  :ensure t
+  :custom
+  (google-translate-default-source-language "en")
+  (google-translate-default-target-language "ja")
+  :bind
+  (("C-c t" . google-translate-at-point)
+   ("C-c T" . google-translate-query-translate)))
 
 ;; ------------------------------------------------------------------------
 ;; popwin
@@ -543,6 +599,7 @@
   (push '("*quickrun*" :height 15) popwin:special-display-config)
   ;; (push '("*comment-tags*" :height 15) popwin:special-display-config)
   (push '("*Flycheck errors*" :height 15) popwin:special-display-config)
+  (push '("*Google Translate*" :height 15) popwin:special-display-config)
   (push '("*Typescript*" :height 15) popwin:special-display-config)
   (push '("*ruby*" :height 15) popwin:special-display-config)
   (push '("*pry*" :height 15) popwin:special-display-config)

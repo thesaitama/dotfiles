@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-19 20:42:05
+;; Last Update: 2026-12-20 07:49:32
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -304,9 +304,9 @@
          projectile python-mode qiita quickrun rainbow-delimiters
          rainbow-mode recentf-ext request restclient restclient-helm
          scratch-pop sequential-command shell-pop smart-mode-line
-         smooth-scroll smooth-scrolling ssh textile-mode tide tuareg
-         typescript-mode uimage undo-tree vertico vi-tilde-fringe
-         vimrc-mode w3m wanderlust web-mode which-key
+         smooth-scroll smooth-scrolling ssh textile-mode tide
+         toml-mode tuareg typescript-mode uimage undo-tree vertico
+         vi-tilde-fringe vimrc-mode w3m wanderlust web-mode which-key
          which-key-posframe xah-lookup xterm-color yagist yaml-mode
          yasnippet-snippets)))
 

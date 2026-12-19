@@ -7,32 +7,6 @@
 ;;; Code:
 
 ;; ------------------------------------------------------------------------
-;; elisp-mode
-
-;; (defun setup-lisp-mode ()
-;;   "Setup lisp-mode."
-;;   (flyspell-prog-mode)
-;;   )
-;; (add-hook 'emacs-lisp-mode-hook #'setup-lisp-mode)
-;; (add-hook 'lisp-mode-hook #'setup-lisp-mode)
-
-;; ------------------------------------------------------------------------
-;; editorconfig-mode
-
-;; (editorconfig-mode 1)
-;; (set-variable 'editorconfig-get-properties-function
-;;               'editorconfig-core-get-properties-hash)
-
-;; if you need editorconfig executable
-;; > sudo port install readline editorconfig-core-c
-;; (setq edconf-exec-path "/opt/local/bin/editorconfig")
-
-;; ------------------------------------------------------------------------
-;; webservers
-
-;; (add-to-list 'auto-mode-alist '("/nginx/sites-\\(?:available\\|enabled\\)/" . nginx-mode))
-
-;; ------------------------------------------------------------------------
 ;; eldoc-mode
 
 ;; (add-hook 'eval-expression-minibuffer-setup-hook 'eldoc-mode)
@@ -88,6 +62,35 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; editorconfig-mode (builtin from v30)
+
+(use-package editorconfig
+  :if (locate-library "editorconfig")
+  :config
+  (editorconfig-mode 1)
+  )
+
+;; ------------------------------------------------------------------------
+;; nxml-mode builtin form 23
+
+(use-package nxml-mode
+  :if (locate-library "nxml-mode")
+  :config
+  :mode
+  ("web\\.config$")
+  )
+
+;; ------------------------------------------------------------------------
+;; nginx-mode
+
+(use-package nginx-mode
+  :if (locate-library "nginx-mode")
+  :ensure t
+  :mode
+  ("\\.yaml\\'" "\\.yml\\'" "nginx\\(.*\\).conf[^/]*$")
+  )
+
+;; ------------------------------------------------------------------------
 ;; yaml-mode
 
 (use-package yaml-mode
@@ -95,6 +98,16 @@
   :ensure t
   :mode
   ("\\.yaml\\'" "\\.yml\\'")
+  )
+
+;; ------------------------------------------------------------------------
+;; toml-mode
+
+(use-package toml-mode
+  :if (locate-library "toml-mode")
+  :ensure t
+  :mode
+  ("Pipfile$" "\\.flake8$")
   )
 
 ;; ------------------------------------------------------------------------
@@ -269,21 +282,6 @@
   :ensure t
   :defer t
   )
-
-;; ------------------------------------------------------------------------
-;; nxml-mode
-
-;; (eval-after-load 'nxml-mode
-;;   '(progn
-;;      (when (require 'auto-complete-nxml nil t))
-;;      ))
-;; (add-to-list 'auto-mode-alist '("web\\.config$" . nxml-mode))
-
-;; ------------------------------------------------------------------------
-;; toml-mode
-
-;; (add-to-list 'auto-mode-alist '("Pipfile$" . toml-mode))
-;; (add-to-list 'auto-mode-alist '("\\.flake8$" . toml-mode))
 
 ;; ------------------------------------------------------------------------
 

@@ -341,16 +341,6 @@
   )
 
 ;; ------------------------------------------------------------------------
-;; flycheck
-
-(use-package flycheck
-  :if (locate-library "flycheck")
-  :ensure t
-  :hook (after-init . global-flycheck-mode)
-  :diminish
-  )
-
-;; ------------------------------------------------------------------------
 ;; rainbow-mode
 
 (use-package rainbow-mode
@@ -380,189 +370,6 @@
   (set-face-background 'highlight-indent-guides-even-face "#333333")
   (set-face-foreground 'highlight-indent-guides-character-face "#85C1E9")
 )
-
-;; ------------------------------------------------------------------------
-;; yaml-mode
-
-(use-package yaml-mode
-  :if (locate-library "yaml-mode")
-  :ensure t
-  :mode
-  ("\\.yaml\\'" "\\.yml\\'")
-  )
-
-;; ------------------------------------------------------------------------
-;; markdown-mode
-
-(use-package markdown-mode
-  :if (locate-library "markdown-mode")
-  :ensure t
-  :mode ("\\.md\\'" . markdown-mode)
-  :init (setq markdown-command "multimarkdown")
-  :bind (:map markdown-mode-map
-              ("C-c C-e" . markdown-do))
-  :diminish
-  )
-
-;; ------------------------------------------------------------------------
-;; eglot
-
-(use-package eglot
-  :ensure nil
-  :hook  (((python-mode python-ts-mode) . eglot-ensure)
-          ((typescript-mode typescript-ts-mode  tsx-ts-mode) . eglot-ensure))
-  :config
-  ;; (add-to-list 'eglot-server-programs '((python-mode python-ts-mode) "basedpyright-langserver" "--stdio"))
-  (add-to-list 'eglot-server-programs '(typescript-mode . ("/opt/homebrew/bin/typescript-language-server" "--stdio")))
-  :bind (:map eglot-mode-map
-              ("C-c r" . eglot-rename)
-              ("C-c a" . eglot-code-actions)
-              ("C-c d" . eglot-documentation-at-point))
-  )
-
-;; ------------------------------------------------------------------------
-;; python-mode
-
-;; pipx install 'python-lsp-server[all]'
-
-(use-package python-mode
-  :ensure nil
-  :hook
-  (python-mode . eglot-ensure))
-
-;; ------------------------------------------------------------------------
-;; web-mode
-
-(use-package web-mode
-  :if (locate-library "web-mode")
-  :ensure t
-  :mode
-  (("\\.phtml\\'" . web-mode)
-   ("\\.php\\'" . web-mode)
-   ("\\.tpl\\'" . web-mode)
-   ("\\.[agj]sp\\'" . web-mode)
-   ("\\.as[cp]x\\'" . web-mode)
-   ("\\.erb\\'" . web-mode)
-   ("\\.mustache\\'" . web-mode)
-   ("\\.djhtml\\'" . web-mode)))
-
-;; ------------------------------------------------------------------------
-;; typescript-mode
-
-;; brew install nodebrew
-;; nodebrew setup
-;; nodebrew install-binary stable
-;; npm install -g typescript-language-server typescript
-
-(use-package exec-path-from-shell
-  :if (locate-library "exec-path-from-shell")
-  :ensure t
-  :after
-  (exec-path-from-shell-initialize)
-  )
-
-(use-package typescript-mode
-  :if (locate-library "typescript-mode")
-  :ensure t
-  :config
-  (setq typescript-indent-level 2)
-  (add-hook 'typescript-mode-hook
-          (lambda ()
-            (interactive)
-            (mmm-mode)
-            ))
-  )
-
-(with-eval-after-load 'typescript-mode
-  '(add-hook 'js-mode-hook #'add-node-modules-path))
-
-(use-package mmm-mode
-  :if (locate-library "web-mode")
-  :ensure t
-  :commands mmm-mode
-  :mode (("\\.tsx\\'" . typescript-mode))
-  :config
-  (setq mmm-global-mode t)
-  (setq mmm-submode-decoration-level 0)
-  (mmm-add-classes
-   '((mmm-jsx-mode
-      :submode web-mode
-      :face mmm-code-submode-face
-      :front "\\(return\s\\|n\s\\|(\n\s*\\)<"
-      :front-offset -1
-      :back ">\n?\s*)\n}\n"
-      :back-offset 1
-      )))
-  (mmm-add-mode-ext-class 'typescript-mode nil 'mmm-jsx-mode)
-
-  (defun mmm-reapply ()
-    (mmm-mode)
-    (mmm-mode))
-
-  (add-hook 'after-save-hook
-            (lambda ()
-              (when (string-match-p "\\.tsx?" buffer-file-name)
-                (mmm-reapply)
-                )))
-  )
-
-;; ------------------------------------------------------------------------
-;; php-mode
-
-(defun my-php-mode-setup ()
-  "My PHP-mode hook."
-  (subword-mode 1)
-  (setq show-trailing-whitespace t)
-
-  (setq-local page-delimiter "\\_<\\(class\\|function\\|namespace\\)\\_>.+$")
-
-  (require 'flycheck-phpstan)
-  (flycheck-mode t)
-  (add-to-list 'flycheck-disabled-checkers 'php-phpmd)
-  (add-to-list 'flycheck-disabled-checkers 'php-phpcs))
-
-(use-package php-mode
-  :if (locate-library "php-mode")
-  :ensure t
-  :hook ((php-mode . my-php-mode-setup))
-  :custom
-  (php-manual-url 'ja)
-  (php-mode-coding-style 'psr2)
-  (php-mode-template-compatibility nil)
-  :config
-  (bind-key "[" (smartchr "[]" "array()" "[[]]") php-mode-map)
-  (bind-key "]" (smartchr "array " "]" "]]")     php-mode-map)
-  ;; (bind-key "C-}" 'cedit-barf php-mode-map)
-  ;; (bind-key "C-)" 'cedit-slurp php-mode-map)
-  (bind-key "C-c C-c" 'psysh-eval-region         php-mode-map)
-  (bind-key "<f6>" 'phpunit-current-project      php-mode-map)
-  (bind-key "C-c C--" 'php-current-class php-mode-map)
-  (bind-key "C-c C-=" 'php-current-namespace php-mode-map))
-
-;; ------------------------------------------------------------------------
-;; bat-mode
-
-(use-package bat-mode
-  :if (locate-library "bat-mode")
-  :ensure nil
-  :mode ("\\.\\(bat\\|cmd\\)\\'" . bat-mode)
-  :hook (bat-mode . (lambda ()
-                      (setq-local indent-tabs-mode t))))
-
-;; ------------------------------------------------------------------------
-;; docker
-
-(use-package docker
-  :if (locate-library "docker")
-  :ensure t
-  :defer t
-  )
-
-(use-package dockerfile-mode
-  :if (locate-library "dockerfile-mode")
-  :ensure t
-  :defer t
-  )
 
 ;; ------------------------------------------------------------------------
 ;; google-translate
@@ -634,6 +441,7 @@
 ;; load other settings
 
 (load-if-exist "~/dotfiles/elisp/cnf-calendar.el")
+(load-if-exist "~/dotfiles/elisp/cnf-program.el")
 (load-if-exist "~/dotfiles/elisp/cnf-user.el")
 
 ;; ------------------------------------------------------------------------

@@ -630,5 +630,26 @@
        )
       )
 
+;; ------------------------------------------------------------------------
+;; load other settings
+
+(load-if-exist "~/dotfiles/elisp/cnf-calendar.el")
+(load-if-exist "~/dotfiles/elisp/cnf-user.el")
+
+;; ------------------------------------------------------------------------
+;; show load time
+
+(add-hook
+ 'after-init-hook
+ (lambda ()
+   (message "init time: %.3f sec"
+            (float-time (time-subtract after-init-time before-init-time)))))
+
+;; ------------------------------------------------------------------------
+
+(setq initial-scratch-message ";; saitamacs ok\n")
+
+;; ------------------------------------------------------------------------
+
 (provide 'init-fullmacs.el)
 ;;; init-fullmacs.el ends here

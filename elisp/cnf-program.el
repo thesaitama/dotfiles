@@ -202,10 +202,8 @@
             (interactive)
             (mmm-mode)
             ))
+  (add-hook 'js-mode-hook #'add-node-modules-path)
   )
-
-(with-eval-after-load 'typescript-mode
-  '(add-hook 'js-mode-hook #'add-node-modules-path))
 
 (use-package mmm-mode
   :if (locate-library "web-mode")

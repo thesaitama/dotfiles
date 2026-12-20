@@ -50,6 +50,19 @@
   (setq enable-recursive-minibuffers t)
   (define-key vertico-map "DEL" #'vertico-directory-delete-char)
   (keymap-set vertico-map "C-l" #'vertico-directory-up)
+  :config
+  (define-key vertico-map "DEL" #'vertico-directory-delete-char)
+  (keymap-set vertico-map "C-l" #'vertico-directory-up)
+  (keymap-set vertico-map "M-q" #'vertico-quick-insert)
+  (keymap-set vertico-map "C-q" #'vertico-quick-exit)
+  (keymap-set vertico-map "M-?" #'minibuffer-completion-help)
+  (keymap-set vertico-map "M-RET" #'minibuffer-force-complete-and-exit)
+  (keymap-set vertico-map "M-TAB" #'minibuffer-complete)
+  (setq read-extended-command-predicate #'command-completion-default-include-p)
+  (set-face-attribute 'vertico-current nil :foreground "#ffffff" :background "#294f6e" :weight 'bold)
+  (set-face-attribute 'vertico-group-title nil :foreground "#888888" :slant 'italic)
+  (set-face-attribute 'completions-first-difference nil :foreground "#ffb86c" :weight 'bold)
+  (set-face-attribute 'completions-common-part nil :foreground "#50fa7b")
   )
 
 (use-package vertico-directory
@@ -61,23 +74,6 @@
               ("DEL" . vertico-directory-delete-char)
               ("M-DEL" . vertico-directory-delete-word))
   :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
-
-(with-eval-after-load 'vertico
-  (define-key vertico-map "DEL" #'vertico-directory-delete-char)
-  (keymap-set vertico-map "C-l" #'vertico-directory-up)
-  (keymap-set vertico-map "M-q" #'vertico-quick-insert)
-  (keymap-set vertico-map "C-q" #'vertico-quick-exit)
-  (keymap-set vertico-map "M-?" #'minibuffer-completion-help)
-  (keymap-set vertico-map "M-RET" #'minibuffer-force-complete-and-exit)
-  (keymap-set vertico-map "M-TAB" #'minibuffer-complete)
-
-  (setq read-extended-command-predicate #'command-completion-default-include-p)
-
-  (set-face-attribute 'vertico-current nil :foreground "#ffffff" :background "#294f6e" :weight 'bold)
-  (set-face-attribute 'vertico-group-title nil :foreground "#888888" :slant 'italic)
-  (set-face-attribute 'completions-first-difference nil :foreground "#ffb86c" :weight 'bold)
-  (set-face-attribute 'completions-common-part nil :foreground "#50fa7b")
-  )
 
 ;; Emacs minibuffer configurations.
 (use-package emacs
@@ -124,9 +120,6 @@
   ;; disable live preview
   ;; (setq consult-preview-key nil)
   ;; (setq consult-preview-key "M-.")
-  )
-
-(with-eval-after-load 'consult
   (set-face-attribute 'consult-highlight-match nil :foreground "black" :background "yellow" :weight 'bold)
   )
 
@@ -141,9 +134,8 @@
   (completion-category-overrides '((file (styles basic partial-completion))))
   (orderless-matching-styles '(orderless-literal
                                orderless-regexp
-                               orderless-initialism)))
-
-(with-eval-after-load 'orderless
+                               orderless-initialism))
+  :config
   (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
   (set-face-attribute 'orderless-match-face-1 nil :foreground "#005fd7" :weight 'bold)
   (set-face-attribute 'orderless-match-face-2 nil :foreground "#007f3a" :weight 'bold)
@@ -199,9 +191,6 @@
   (setq sml/theme 'respectful) ;; 'dark, 'light, 'respectful
   :config
   (sml/setup)
-  )
-
-(with-eval-after-load 'smart-mode-line
   (add-hook 'after-save-hook
             (lambda ()
               (let ((orig-fg (face-background 'mode-line)))
@@ -236,10 +225,7 @@
   (undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo-tree/")))
   ;; (undo-tree-visualizer-timestamps t)
   (undo-tree-visualizer-diff t)
-  :diminish
-  )
-
-(with-eval-after-load 'undo-tree
+  :config
   (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
   (set-face-attribute 'undo-tree-visualizer-current-face nil :foreground "orange" :weight 'bold)
   (set-face-attribute 'undo-tree-visualizer-active-branch-face nil :foreground "dodger blue" :weight 'bold)
@@ -251,7 +237,8 @@
                 (interactive)
                 (undo-tree-visualizer-set)
                 (undo-tree-visualizer-quit))
-    )
+              )
+  :diminish
   )
 
 ;; ------------------------------------------------------------------------
@@ -404,14 +391,12 @@
   (highlight-indent-guides-auto-enabled t)
   (highlight-indent-guides-responsive t)
   (highlight-indent-guides-method 'column)
-  :diminish
-  )
-
-(with-eval-after-load 'highlight-indent-guides
+  :config
   (set-face-background 'highlight-indent-guides-odd-face "#222222")
   (set-face-background 'highlight-indent-guides-even-face "#333333")
   (set-face-foreground 'highlight-indent-guides-character-face "#85C1E9")
-)
+  :diminish
+  )
 
 ;; ------------------------------------------------------------------------
 ;; google-translate

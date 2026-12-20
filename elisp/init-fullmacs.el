@@ -294,6 +294,17 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; which-key builtin on v30
+
+(use-package which-key
+  :if (locate-library "which-key")
+  :init
+  (which-key-mode)
+  :custom
+  (which-key-idle-delay 0.6)
+  )
+
+;; ------------------------------------------------------------------------
 ;; dired-preview
 
 (use-package dired-preview

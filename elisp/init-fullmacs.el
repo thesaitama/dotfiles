@@ -246,6 +246,12 @@
   (set-face-attribute 'undo-tree-visualizer-default-face nil :foreground "dim gray")
   (set-face-attribute 'undo-tree-visualizer-unmodified-face nil :foreground "spring green")
   (set-face-attribute 'undo-tree-visualizer-register-face nil :foreground "gold")
+  (define-key undo-tree-visualizer-mode-map (kbd "RET")
+              (lambda ()
+                (interactive)
+                (undo-tree-visualizer-set)
+                (undo-tree-visualizer-quit))
+    )
   )
 
 ;; ------------------------------------------------------------------------
@@ -315,6 +321,21 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; git-gutter
+
+(use-package git-gutter
+  :if (locate-library "git-gutter")
+  :ensure t
+  :hook (prog-mode . git-gutter-mode)
+  :config
+  (setq git-gutter:update-interval 0.02)
+  :diminish
+  )
+
+;; (use-package git-gutter-fringe
+;;   :ensure t)
+
+;; ------------------------------------------------------------------------
 ;; which-key builtin on v30
 
 (use-package which-key
@@ -342,20 +363,9 @@
   (dired-preview-display-action-alist
    '((display-buffer-in-side-window)
      (side . right)
-     (width . 0.5))))
-
-;; ------------------------------------------------------------------------
-;; git-gutter
-
-;; (use-package git-gutter
-;;   :hook (prog-mode . git-gutter-mode)
-;;   :config
-;;   (setq git-gutter:update-interval 0.02)
-;;   :diminish
-;;   )
-
-;; (use-package git-gutter-fringe
-;;   :ensure t)
+     (width . 0.5)))
+  :diminish
+  )
 
 ;; ------------------------------------------------------------------------
 ;; projectile
@@ -453,6 +463,24 @@
   (push '("*HTTP Response*" :height 15) popwin:special-display-config)
   (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
   :diminish
+  )
+
+;; ------------------------------------------------------------------------
+;; org-mode built in
+
+(use-package org
+  :custom
+  (org-directory "~/Documents/org/")
+  (org-agenda-files (list "~/Documents/org/"))
+  (org-agenda-files (list org-directory))
+  (org-startup-indented t)
+  (org-startup-truncated nil)
+  (org-hide-leading-stars t)
+  (org-log-done 'time)
+  (org-agenda-window-setup 'current-window)
+  :bind
+  (("C-c a" . org-agenda)
+   ("C-c c" . org-capture))
   )
 
 ;; ------------------------------------------------------------------------

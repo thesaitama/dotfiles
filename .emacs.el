@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-20 07:49:32
+;; Last Update: 2026-12-20 21:34:12
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -287,11 +287,12 @@
          apache-mode auto-complete avy bm comment-tags company-dwim
          company-dwin company-quickhelp company-statistics consult
          consult-dir dired-narrow dired-preview dired-subtree docker
-         docker-compose-mode dockerfile-mode dumb-jump edit-indirect
-         editorconfig elpy elscreen emacs-highlight-indent-guides
-         emamux esup exec-path-from-shell expand-region flycheck
-         flycheck-plantuml flycheck-popup-tip flyspell-popup
-         foreign-regexp fuzzy gitignore-mode google-this
+         docker-compose-mode dockerfile-mode dotenv-mode dumb-jump
+         edit-indirect editorconfig elpy elscreen
+         emacs-highlight-indent-guides emamux esup
+         exec-path-from-shell expand-region flycheck flycheck-plantuml
+         flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
+         git-gutter gitignore-mode go-mode google-this
          google-translate helm-ag helm-bm helm-c-yasnippet helm-dash
          helm-descbinds helm-flyspell helm-google helm-gtags
          helm-projectile helm-smex highlight-indent-guides

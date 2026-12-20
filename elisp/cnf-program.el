@@ -62,6 +62,16 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; sql-indent
+
+(use-package sql-indent
+  :if (locate-library "sql-indent")
+  :ensure t
+  :defer t
+  :hook ((sql-mode . sqlind-minor-mode))
+  )
+
+;; ------------------------------------------------------------------------
 ;; editorconfig-mode (builtin from v30)
 
 (use-package editorconfig
@@ -71,7 +81,7 @@
   )
 
 ;; ------------------------------------------------------------------------
-;; nxml-mode builtin form 23
+;; nxml-mode (builtin form v23)
 
 (use-package nxml-mode
   :if (locate-library "nxml-mode")
@@ -261,7 +271,27 @@
   (bind-key "C-c C-=" 'php-current-namespace php-mode-map))
 
 ;; ------------------------------------------------------------------------
-;; bat-mode
+;; go-mode
+
+(use-package go-mode
+  :if (locate-library "gon-mode")
+  :ensure t
+  :mode "\\.go\\'"
+  :hook ((go-mode . eglot-ensure)
+         (go-mode . subword-mode))
+  )
+
+;; ------------------------------------------------------------------------
+;; dotenv-mode
+
+(use-package dotenv-mode
+  :if (locate-library "dotenv-mode")
+  :ensure t
+  :mode ("\\.env\\..*\\'" . dotenv-mode)
+  )
+
+;; ------------------------------------------------------------------------
+;; bat-mode (built in)
 
 (use-package bat-mode
   :if (locate-library "bat-mode")

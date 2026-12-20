@@ -117,7 +117,9 @@
   :if (locate-library "markdown-mode")
   :ensure t
   :mode ("\\.md\\'" . markdown-mode)
-  :init (setq markdown-command "multimarkdown")
+  :init
+  (setq markdown-command "multimarkdown")
+  (setq markdown-nested-imenu-heading-index t)
   :bind (:map markdown-mode-map
               ("C-c C-e" . markdown-do))
   :diminish

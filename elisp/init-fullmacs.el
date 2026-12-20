@@ -216,6 +216,15 @@
   :ensure t)
 
 ;; ------------------------------------------------------------------------
+;; rainbow-delimiters
+
+(use-package rainbow-delimiters
+  :if (locate-library "rainbow-delimiters")
+  :ensure t
+  :hook (prog-mode . rainbow-delimiters-mode)
+  )
+
+;; ------------------------------------------------------------------------
 ;; undo-tree
 
 (use-package undo-tree
@@ -282,6 +291,18 @@
   :after company
   :config
   (company-quickhelp-mode 1))
+
+;; ------------------------------------------------------------------------
+;; imenu-list
+
+(use-package imenu-list
+  :if (locate-library "imenu-list")
+  :ensure t
+  :bind (("C-c i" . imenu-list-smart-toggle))
+  :config
+  (setq imenu-list-auto-update t
+        imenu-list-auto-resize t
+        imenu-list-focus-after-activation t))
 
 ;; ------------------------------------------------------------------------
 ;; magit

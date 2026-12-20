@@ -144,6 +144,15 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; so-long built in from 29
+
+(when (require 'so-long nil :noerror)
+  (global-so-long-mode 1)
+  (setq so-long-action 'so-long-minor-mode)
+  (setq so-long-threshold 1000)
+  (setq so-long-max-lines 100))
+
+;; ------------------------------------------------------------------------
 ;; EOF
 
 ;; https://beiznotes.org/200906031244034052-2/

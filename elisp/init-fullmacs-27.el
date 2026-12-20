@@ -942,7 +942,7 @@ This is to `put' what `defalias' is to `fset'."
 ;; load other settings
 
 (load-if-exist "~/dotfiles/elisp/cnf-calendar.el")
-(load-if-exist "~/dotfiles/elisp/cnf-webservice.el")
+(load-if-exist "~/dotfiles/elisp/cnf-webservice-27.el")
 (load-if-exist "~/dotfiles/elisp/cnf-program-27.el")
 (load-if-exist "~/dotfiles/elisp/cnf-user.el")
 

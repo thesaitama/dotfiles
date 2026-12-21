@@ -121,6 +121,15 @@
   ;; (setq consult-preview-key nil)
   ;; (setq consult-preview-key "M-.")
   (set-face-attribute 'consult-highlight-match nil :foreground "black" :background "yellow" :weight 'bold)
+  ;; consult isearch integration
+  (defun my/consult-line-from-isearch ()
+    (interactive)
+    (let ((query (if isearch-regexp
+                     isearch-string
+                   (regexp-quote isearch-string))))
+      (isearch-exit)
+      (consult-line query)))
+  (define-key isearch-mode-map (kbd "M-s l") 'my/consult-line-from-isearch)
   )
 
 ;; ------------------------------------------------------------------------
@@ -181,6 +190,20 @@
   (embark-collect-mode . consult-preview-at-point-mode))
 
 ;; ------------------------------------------------------------------------
+;; avy
+
+(use-package avy
+  :if (locate-library "avy")
+  :ensure t
+  :init (avy-setup-default)
+  :config
+  (setq avy-timeout-seconds 0.2
+        avy-all-windows t
+        avy-style 'pre)
+  (define-key isearch-mode-map (kbd "M-s a") 'avy-isearch)
+  )
+
+;; ------------------------------------------------------------------------
 ;; smart-mode-line
 
 (use-package smart-mode-line
@@ -214,6 +237,15 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; recentf-ext
+
+(use-package recentf-ext
+  :if (locate-library "recentf-ext")
+  :ensure t
+  :after recentf
+  )
+
+;; ------------------------------------------------------------------------
 ;; undo-tree
 
 (use-package undo-tree
@@ -223,12 +255,13 @@
   (global-undo-tree-mode)
   :custom
   (undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo-tree/")))
-  ;; (undo-tree-visualizer-timestamps t)
+  (undo-tree-visualizer-timestamps t)
   (undo-tree-visualizer-diff t)
   :config
   (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
+  (set-face-attribute 'undo-tree-visualizer-default-face nil :foreground "Gray80")
   (set-face-attribute 'undo-tree-visualizer-current-face nil :foreground "orange" :weight 'bold)
-  (set-face-attribute 'undo-tree-visualizer-active-branch-face nil :foreground "dodger blue" :weight 'bold)
+  (set-face-attribute 'undo-tree-visualizer-active-branch-face nil :foreground "SkyBlue" :weight 'bold)
   (set-face-attribute 'undo-tree-visualizer-default-face nil :foreground "dim gray")
   (set-face-attribute 'undo-tree-visualizer-unmodified-face nil :foreground "spring green")
   (set-face-attribute 'undo-tree-visualizer-register-face nil :foreground "gold")

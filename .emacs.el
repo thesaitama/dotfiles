@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-20 21:34:12
+;; Last Update: 2026-12-21 15:48:35
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -307,9 +307,9 @@
          scratch-pop sequential-command shell-pop smart-mode-line
          smooth-scroll smooth-scrolling ssh textile-mode tide
          toml-mode tuareg typescript-mode uimage undo-tree vertico
-         vi-tilde-fringe vimrc-mode w3m wanderlust web-mode which-key
-         which-key-posframe xah-lookup xterm-color yagist yaml-mode
-         yasnippet-snippets)))
+         vertico-posframe vi-tilde-fringe vimrc-mode w3m wanderlust
+         web-mode which-key which-key-posframe xah-lookup xterm-color
+         yagist yaml-mode yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

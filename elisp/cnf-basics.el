@@ -121,7 +121,7 @@
   (set-face-background 'whitespace-space "Gray40")
   (set-face-background 'whitespace-tab "Gray23")
   (set-face-background 'whitespace-trailing "Gray80")
-  (set-face-background 'trailing-whitespace "Gray60")
+  (set-face-background 'trailing-whitespace "Gray30")
 
   ;; https://qiita.com/tadsan/items/df73c711f921708facdc
 

@@ -409,8 +409,8 @@
   (highlight-indent-guides-responsive t)
   (highlight-indent-guides-method 'column)
   :config
-  (set-face-background 'highlight-indent-guides-odd-face "#222222")
-  (set-face-background 'highlight-indent-guides-even-face "#333333")
+  (set-face-background 'highlight-indent-guides-odd-face "Gray50")
+  (set-face-background 'highlight-indent-guides-even-face "Gray40")
   (set-face-foreground 'highlight-indent-guides-character-face "#85C1E9")
   :diminish
   )

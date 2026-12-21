@@ -145,8 +145,8 @@
                                orderless-regexp
                                orderless-initialism))
   :config
-  (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
-  (set-face-attribute 'orderless-match-face-1 nil :foreground "#005fd7" :weight 'bold)
+  (set-face-attribute 'orderless-match-face-0 nil :foreground "Gold" :weight 'bold)
+  (set-face-attribute 'orderless-match-face-1 nil :foreground "SkyBlue" :weight 'bold)
   (set-face-attribute 'orderless-match-face-2 nil :foreground "#007f3a" :weight 'bold)
   (set-face-attribute 'orderless-match-face-3 nil :foreground "#d700d7" :weight 'bold)
   )
@@ -283,7 +283,6 @@
   (undo-tree-visualizer-timestamps t)
   (undo-tree-visualizer-diff t)
   :config
-  (set-face-attribute 'orderless-match-face-0 nil :foreground "#dd7700" :weight 'bold)
   (set-face-attribute 'undo-tree-visualizer-default-face nil :foreground "Gray80")
   (set-face-attribute 'undo-tree-visualizer-current-face nil :foreground "orange" :weight 'bold)
   (set-face-attribute 'undo-tree-visualizer-active-branch-face nil :foreground "SkyBlue" :weight 'bold)

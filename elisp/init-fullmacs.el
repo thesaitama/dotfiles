@@ -204,6 +204,31 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; centered-cursor-mode
+
+(use-package centered-cursor-mode
+  :if (locate-library "centered-cursor-mode")
+  :ensure t
+  :demand
+  :config
+  (add-hook 'isearch-mode-hook #'(lambda () (centered-cursor-mode 1)))
+  (add-hook 'isearch-mode-end-hook #'(lambda () (centered-cursor-mode -1)))
+  )
+
+;; ------------------------------------------------------------------------
+;; volatile-highlights
+
+(use-package volatile-highlights
+  :if (locate-library "volatile-highlights")
+  :ensure t
+  :config
+  (volatile-highlights-mode t)
+  (vhl/define-extension 'undo-tree 'undo-tree-yank 'undo-tree-move)
+  (vhl/install-extension 'undo-tree)
+  (set-face-attribute 'vhl/default-face nil :background "Gray50")
+  )
+
+;; ------------------------------------------------------------------------
 ;; smart-mode-line
 
 (use-package smart-mode-line
@@ -364,6 +389,33 @@
   (which-key-mode)
   :custom
   (which-key-idle-delay 0.6)
+  )
+
+;; ------------------------------------------------------------------------
+;; expand-region
+
+(use-package expand-region
+  :if (locate-library "expand-region")
+  :custom
+  (global-set-key (kbd "M-,") 'er/expand-region)
+  (global-set-key (kbd "C-M-,") 'er/contract-region)
+  )
+
+;; ------------------------------------------------------------------------
+;; dired-subtree
+
+(use-package dired-subtree
+  :if (locate-library "dired-subtree")
+  :ensure t
+  :custom
+  (defun dired-subtree-up-dwim (&optional arg)
+    "Traval parent directory."
+    (interactive "p")
+    (or (dired-subtree-up arg)
+        (dired-up-directory)))
+  (define-key dired-mode-map (kbd "i") 'dired-subtree-insert)
+  (define-key dired-mode-map (kbd "TAB") 'dired-subtree-remove)
+  (define-key dired-mode-map (kbd "^") 'dired-subtree-up-dwim)
   )
 
 ;; ------------------------------------------------------------------------

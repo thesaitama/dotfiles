@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-21 15:48:35
+;; Last Update: 2026-12-21 19:50:38
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -284,17 +284,17 @@
            "\\|gz\\|zst\\|tar\\|xz\\|rar\\|zip\\|iso\\|epub\\)") nil nil "Customized with use-package dired-preview")
  '(package-selected-packages
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
-         apache-mode auto-complete avy bm comment-tags company-dwim
-         company-dwin company-quickhelp company-statistics consult
-         consult-dir dired-narrow dired-preview dired-subtree docker
-         docker-compose-mode dockerfile-mode dotenv-mode dumb-jump
-         edit-indirect editorconfig elpy elscreen
-         emacs-highlight-indent-guides emamux esup
-         exec-path-from-shell expand-region flycheck flycheck-plantuml
-         flycheck-popup-tip flyspell-popup foreign-regexp fuzzy
-         git-gutter gitignore-mode go-mode google-this
-         google-translate helm-ag helm-bm helm-c-yasnippet helm-dash
-         helm-descbinds helm-flyspell helm-google helm-gtags
+         apache-mode auto-complete avy bm centered-cursor-mode
+         comment-tags company-dwim company-dwin company-quickhelp
+         company-statistics consult consult-dir dired-narrow
+         dired-preview dired-subtree docker docker-compose-mode
+         dockerfile-mode dotenv-mode dumb-jump edit-indirect
+         editorconfig elpy elscreen emacs-highlight-indent-guides
+         emamux esup exec-path-from-shell expand-region flycheck
+         flycheck-plantuml flycheck-popup-tip flyspell-popup
+         foreign-regexp fuzzy git-gutter gitignore-mode go-mode
+         google-this google-translate helm-ag helm-bm helm-c-yasnippet
+         helm-dash helm-descbinds helm-flyspell helm-google helm-gtags
          helm-projectile helm-smex highlight-indent-guides
          highlight-symbol howdoi imenu-anywhere imenu-list imenus
          indent-bars japanese-holidays jedi js2-refactor json-mode
@@ -307,9 +307,10 @@
          scratch-pop sequential-command shell-pop smart-mode-line
          smooth-scroll smooth-scrolling ssh textile-mode tide
          toml-mode tuareg typescript-mode uimage undo-tree vertico
-         vertico-posframe vi-tilde-fringe vimrc-mode w3m wanderlust
-         web-mode which-key which-key-posframe xah-lookup xterm-color
-         yagist yaml-mode yasnippet-snippets)))
+         vertico-posframe vi-tilde-fringe vimrc-mode
+         volatile-highlights w3m wanderlust web-mode which-key
+         which-key-posframe xah-lookup xterm-color yagist yaml-mode
+         yasnippet-snippets)))
 
 ;; ------------------------------------------------------------------------
 

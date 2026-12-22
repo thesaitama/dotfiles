@@ -528,7 +528,8 @@
   :if (locate-library "beacon")
   :ensure t
   :config
-  (beacon-mode 1))
+  (beacon-mode 1)
+  (setq beacon-color "Gray25"))
 
 ;; ------------------------------------------------------------------------
 ;; google-translate

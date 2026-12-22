@@ -19,6 +19,8 @@
 
 (setq initial-scratch-message ";; saitamacs\n")
 
+(setq debug-on-error t)
+
 ;; ------------------------------------------------------------------------
 ;; backage.el
 
@@ -36,6 +38,15 @@
 
 (load-if-exist "~/dotfiles/elisp/cnf-basics.el")
 
+;; ------------------------------------------------------------------------
+;; exec-path-from-shell
+
+(use-package exec-path-from-shell
+  :if (locate-library "exec-path-from-shell")
+  :ensure t
+  :config
+  (exec-path-from-shell-initialize)
+  )
 ;; ------------------------------------------------------------------------
 ;; vertico
 
@@ -226,6 +237,7 @@
   (vhl/define-extension 'undo-tree 'undo-tree-yank 'undo-tree-move)
   (vhl/install-extension 'undo-tree)
   (set-face-attribute 'vhl/default-face nil :background "Gray50")
+  :diminish
   )
 
 ;; ------------------------------------------------------------------------
@@ -355,6 +367,15 @@
         imenu-list-focus-after-activation t))
 
 ;; ------------------------------------------------------------------------
+;; turnip (tmux integration)
+
+(use-package turnip
+  :if (locate-library "turnip.el")
+  :ensure t
+  :config
+)
+
+;; ------------------------------------------------------------------------
 ;; magit
 
 (use-package magit
@@ -388,6 +409,7 @@
   (which-key-mode)
   :custom
   (which-key-idle-delay 0.6)
+  :diminish
   )
 
 ;; ------------------------------------------------------------------------
@@ -500,6 +522,15 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; beacon
+
+(use-package beacon
+  :if (locate-library "beacon")
+  :ensure t
+  :config
+  (beacon-mode 1))
+
+;; ------------------------------------------------------------------------
 ;; google-translate
 
 (use-package google-translate
@@ -510,7 +541,8 @@
   (google-translate-default-target-language "ja")
   :bind
   (("C-c t" . google-translate-at-point)
-   ("C-c T" . google-translate-query-translate)))
+   ("C-c T" . google-translate-query-translate))
+  )
 
 ;; ------------------------------------------------------------------------
 ;; popwin
@@ -549,24 +581,6 @@
   (push '("*HTTP Response*" :height 15) popwin:special-display-config)
   (push '("COMMIT_EDITMSG" :height 15) popwin:special-display-config)
   :diminish
-  )
-
-;; ------------------------------------------------------------------------
-;; org-mode built in
-
-(use-package org
-  :custom
-  (org-directory "~/Documents/org/")
-  (org-agenda-files (list "~/Documents/org/"))
-  (org-agenda-files (list org-directory))
-  (org-startup-indented t)
-  (org-startup-truncated nil)
-  (org-hide-leading-stars t)
-  (org-log-done 'time)
-  (org-agenda-window-setup 'current-window)
-  :bind
-  (("C-c a" . org-agenda)
-   ("C-c c" . org-capture))
   )
 
 ;; ------------------------------------------------------------------------

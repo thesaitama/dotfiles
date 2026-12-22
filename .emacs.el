@@ -10,7 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-21 19:50:38
+;; Last Update: 2026-12-22 22:28:25
 ;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
 
 ;; install
@@ -284,13 +284,13 @@
            "\\|gz\\|zst\\|tar\\|xz\\|rar\\|zip\\|iso\\|epub\\)") nil nil "Customized with use-package dired-preview")
  '(package-selected-packages
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
-         apache-mode auto-complete avy bm centered-cursor-mode
+         apache-mode auto-complete avy beacon bm centered-cursor-mode
          comment-tags company-dwim company-dwin company-quickhelp
-         company-statistics consult consult-dir dired-narrow
+         company-statistics consult consult-dir csv-mode dired-narrow
          dired-preview dired-subtree docker docker-compose-mode
          dockerfile-mode dotenv-mode dumb-jump edit-indirect
          editorconfig elpy elscreen emacs-highlight-indent-guides
-         emamux esup exec-path-from-shell expand-region flycheck
+         emamux esup exec-path-from-shell expand-region fcitx flycheck
          flycheck-plantuml flycheck-popup-tip flyspell-popup
          foreign-regexp fuzzy git-gutter gitignore-mode go-mode
          google-this google-translate helm-ag helm-bm helm-c-yasnippet
@@ -306,8 +306,8 @@
          rainbow-mode recentf-ext request restclient restclient-helm
          scratch-pop sequential-command shell-pop smart-mode-line
          smooth-scroll smooth-scrolling ssh textile-mode tide
-         toml-mode tuareg typescript-mode uimage undo-tree vertico
-         vertico-posframe vi-tilde-fringe vimrc-mode
+         toml-mode tuareg turnip typescript-mode uimage undo-tree
+         vertico vertico-posframe vi-tilde-fringe vimrc-mode
          volatile-highlights w3m wanderlust web-mode which-key
          which-key-posframe xah-lookup xterm-color yagist yaml-mode
          yasnippet-snippets)))

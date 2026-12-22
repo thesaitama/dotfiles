@@ -23,7 +23,8 @@
 ;; ------------------------------------------------------------------------
 ;; character code
 
-(set-language-environment "Japanese")
+;; (set-language-environment 'Japanese)
+(set-language-environment 'English) ;; privent character countr error
 (prefer-coding-system 'utf-8)
 (set-default-coding-systems 'utf-8)
 (set-terminal-coding-system 'utf-8)
@@ -127,8 +128,8 @@
 
   (defun my-disable-trailing-mode-hook ()
     "Disable show tail whitespace."
-    (setq show-trailing-whitespace nil))
-
+    (setq show-trailing-whitespace nil)
+    )
   (defvar my-disable-trailing-modes
     '(magit-log-mode
       shell-mode
@@ -223,6 +224,10 @@
 
 ;; auto reload bufffer
 (global-auto-revert-mode 1)
+(setq auto-revert-verbose nil)
+(setq auto-revert-interval 1)
+(setq global-auto-revert-non-file-buffers t)
+(setq auto-revert-check-vc-info t)
 
 ;; yes or no to y or n
 (fset 'yes-or-no-p 'y-or-n-p)
@@ -259,9 +264,15 @@
 
 ;; highlight editing line
 (global-hl-line-mode t)
+;; (setq hl-line-face 'underline)
 
 ;; redo and undo window structure
 (winner-mode)
+
+;; undo limit
+(setq undo-limit 80000000)
+(setq undo-strong-limit 120000000)
+(setq undo-outer-limit 360000000)
 
 ;; ------------------------------------------------------------------------
 ;; isearch
@@ -473,7 +484,6 @@
 
 ;; ------------------------------------------------------------------------
 ;; return-current-working-directory
-
 ;; https://uwabami.github.io/cc-env/Emacs.html
 
 (defun return-current-working-directory-to-shell ()

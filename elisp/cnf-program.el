@@ -62,6 +62,14 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; csv-mode
+
+(use-package csv-mode
+  :if (locate-library "csv-mode")
+  :ensure t
+  )
+
+;; ------------------------------------------------------------------------
 ;; sql-indent
 
 (use-package sql-indent
@@ -184,13 +192,6 @@
 ;; nodebrew setup
 ;; nodebrew install-binary stable
 ;; npm install -g typescript-language-server typescript
-
-(use-package exec-path-from-shell
-  :if (locate-library "exec-path-from-shell")
-  :ensure t
-  :after
-  (exec-path-from-shell-initialize)
-  )
 
 (use-package typescript-mode
   :if (locate-library "typescript-mode")

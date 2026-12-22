@@ -10,8 +10,7 @@
 ;;; Commentary:
 ;;
 ;; thesaitama@ .emacs.el
-;; Last Update: 2026-12-22 22:28:25
-;; tested with: Emacs 26.1-27.2 (or 22.1), macOS 11.3, Windows 10
+;; tested with: Emacs 26.1-31.1 (or 22.1), macOS 27.2, Windows 10
 
 ;; install
 ;; > sudo apt-get install libncurses5-dev libgnutls-openssl27 libgnutls28-dev

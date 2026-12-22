@@ -19,7 +19,7 @@
 
 (setq initial-scratch-message ";; saitamacs\n")
 
-(setq debug-on-error t)
+;; (setq debug-on-error t);
 
 ;; ------------------------------------------------------------------------
 ;; backage.el

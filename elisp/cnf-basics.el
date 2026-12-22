@@ -107,6 +107,8 @@
 (set-face-foreground 'mode-line-inactive "Gray60")
 (set-face-background 'mode-line-inactive "Gray25")
 
+(set-face-attribute 'highlight nil :background "Gray30" :foreground "SkyBlue")
+
 ;; ------------------------------------------------------------------------
 ;; color white spaces
 

@@ -424,6 +424,45 @@
   )
 
 ;; ------------------------------------------------------------------------
+;; expand-region
+
+(use-package dired-rainbow
+  :if (locate-library "dired-rainbow")
+  :ensure t
+  :config
+  (dired-rainbow-define
+   html "green" ("css" "less" "sass" "scss" "htm" "html" "jhtm" "mht" "eml" "mustache" "xhtml"))
+  (dired-rainbow-define
+   xml "yellow" ("xml" "xsd" "xsl" "xslt" "wsdl" "bib" "json" "msg" "pgn" "rss" "yaml" "yml" "rdata"))
+  (dired-rainbow-define
+   document "purple" ("docm" "doc" "docx" "odb" "odt" "pdb" "pdf" "ps" "rtf" "djvu" "epub" "odp" "ppt" "pptx"))
+  (dired-rainbow-define
+   markdown "yellow" ("org" "etx" "info" "markdown" "md" "mkd" "nfo" "pod" "rst" "tex" "textfile" "txt"))
+  (dired-rainbow-define
+   image "magenta" ("tiff" "tif" "cdr" "gif" "ico" "jpeg" "jpg" "png" "psd" "eps" "svg"))
+  (dired-rainbow-define
+   media "dark magenta" ("mp3" "mp4" "MP3" "MP4" "avi" "mpg" "flv" "ogg" "mkv" "mov" "wav"))
+  (dired-rainbow-define
+   compressed "BriteMagenta" ("7z" "zip" "bz2" "tgz" "txz" "gz" "xz" "z" "Z" "rar" "xz" "tar"))
+  (dired-rainbow-define
+   compiled "DarkGreen" ("asm" "cl" "lisp" "el" "c" "h" "c++" "h++" "hpp" "hxx" "cpp" "go" "java"))
+  (dired-rainbow-define
+   interpreted "BriteGeen" ("py" "ipynb" "rb" "pl" "t" "msql" "sql" "r" "js" "ts"))
+  (dired-rainbow-define shell "magenta" ("awk" "bash" "bat" "sed" "sh" "zsh" "vim"))
+  (dired-rainbow-define-chmod executable-unix "Green" "-.*x.*")
+  (dired-rainbow-define log (:inherit default :italic t) ".*\\.log")
+  )
+
+;; ------------------------------------------------------------------------
+;; dired-collapse
+
+(use-package dired-collapse
+  :if (locate-library "dired-collapse")
+  :ensure t
+  :hook (dired-mode . dired-collapse-mode)
+  )
+
+;; ------------------------------------------------------------------------
 ;; dired-subtree
 
 (use-package dired-subtree
@@ -448,12 +487,13 @@
   :ensure t
   :hook (dired-mode . dired-preview-mode)
   :custom
-  (dired-preview-delay 0.7)
-  (dired-preview-max-size (* (expt 2 20) 10)) ; upto 10MB
+  (dired-preview-delay 2.0)
+  (dired-preview-max-size (* (expt 2 20) 5)) ; upto 5MB
   (dired-preview-ignored-extensions-regexp
    (concat "\\."
            "\\(mkv\\|webm\\|mp4\\|mp3\\|ogg\\|m4a\\|flac\\|wav"
            "\\|gz\\|zst\\|tar\\|xz\\|rar\\|zip\\|iso\\|epub\\)"))
+  (dired-preview-enable-local-variables nil)
   (dired-preview-display-action-alist
    '((display-buffer-in-side-window)
      (side . right)

@@ -46,8 +46,8 @@
 ;; switch configure by emacs version
 
 (cond
- ((>= emacs-major-version 25) (load-if-exist "~/dotfiles/elisp/init-fullmacs.el"))
  ((>= emacs-major-version 30) (load-if-exist "~/dotfiles/elisp/init-fullmacs.el"))
+ ((>= emacs-major-version 27) (load-if-exist "~/dotfiles/elisp/init-fullmacs-27.el"))
  (t (load-if-exist "~/dotfiles/elisp/init-minimacs.el"))
  )
 
@@ -285,11 +285,12 @@
    '(0xc ac-helm ac-html ac-js2 ac-php add-node-modules-path anzu
          apache-mode auto-complete avy beacon bm centered-cursor-mode
          comment-tags company-dwim company-dwin company-quickhelp
-         company-statistics consult consult-dir csv-mode dired-narrow
-         dired-preview dired-subtree docker docker-compose-mode
-         dockerfile-mode dotenv-mode dumb-jump edit-indirect
-         editorconfig elpy elscreen emacs-highlight-indent-guides
-         emamux esup exec-path-from-shell expand-region fcitx flycheck
+         company-statistics consult consult-dir csv-mode
+         dired-collapse dired-narrow dired-preview dired-rainbow
+         dired-subtree docker docker-compose-mode dockerfile-mode
+         dotenv-mode dumb-jump edit-indirect editorconfig elpy
+         elscreen emacs-highlight-indent-guides emamux esup
+         exec-path-from-shell expand-region fcitx flycheck
          flycheck-plantuml flycheck-popup-tip flyspell-popup
          foreign-regexp fuzzy git-gutter gitignore-mode go-mode
          google-this google-translate helm-ag helm-bm helm-c-yasnippet

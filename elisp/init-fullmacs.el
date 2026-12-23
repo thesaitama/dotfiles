@@ -417,6 +417,7 @@
 
 (use-package expand-region
   :if (locate-library "expand-region")
+  :ensure t
   :custom
   (global-set-key (kbd "M-,") 'er/expand-region)
   (global-set-key (kbd "C-M-,") 'er/contract-region)
